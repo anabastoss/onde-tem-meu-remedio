@@ -99,6 +99,8 @@ def inserir_medicamentos(cursor):
     return mapa_medicamentos
 
 def inserir_farmacias(cursor, mapa_bairros):
+    
+    farmacias = []
 
     for ficha in FARMACIAS:
         if ficha["bairro"] not in mapa_bairros:
@@ -106,8 +108,35 @@ def inserir_farmacias(cursor, mapa_bairros):
         else:
             id_bairro = mapa_bairros[ficha["bairro"]]
 
+            insercao_farmacias = {
+                "nome": ficha["nome"],
+                "id_bairro": id_bairro,
+                "endereco": ficha["endereco"]
+            }
+
+            farmacias.append(insercao_farmacias)
+
+    sql_insert = "INSERT INTO farmacias (nome, bairro_id, endereco) VALUES (%(nome)s, %(id_bairro)s, %(endereco)s)"
+    cursor.executemany(sql_insert, farmacias)
+
+    sql_select = "SELECT id, nome FROM farmacias"
+    cursor.execute(sql_select)
+
+    linhas = cursor.fetchall()
+
+    mapa_farmacias = {}
+
+    for id_farmacia, nome in linhas:
+        mapa_farmacias[nome] = id_farmacia
+
+    return mapa_farmacias
 
 
-    
-    sql_insert = "INSERT INTO medicamentos (nome, apresentacao) VALUES (%(nome)s, %(apresentacao)s)"
-    cursor.executemany(sql_insert, MEDICAMENTOS)
+if __name__ == "__main__":
+    with obter_conexao() as conexao:
+        with conexao.cursor() as cursor:
+            # 1. (depois) limpar_tabelas
+            mapa_bairros = inserir_bairros(cursor) # 2. chamar inserir_bairros, guardando o mapa
+            mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)# 3. chamar inserir_farmacias, passando o cursor e o mapa dos bairros, guardando o novo mapa
+            conexao.commit() # 4. commit
+            print(mapa_bairros, mapa_farmacias) # 5. print dos dois mapas, para conferir
