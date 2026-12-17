@@ -2,7 +2,6 @@ import random
 from conexao import obter_conexao
 
 SEED = 0
-random.seed(SEED)
 
 HORARIO_SEMANA = ("08:00:00", "20:00:00")
 HORARIO_SABADO = ("08:00:00", "13:00:00")
@@ -166,6 +165,24 @@ def inserir_horarios(cursor, mapa_farmacias):
     sql_insert = "INSERT INTO horarios (farmacia_id, dia_semana, abre, fecha) VALUES (%(farmacia_id)s, %(dia_semana)s, %(abre)s, %(fecha)s)"
     cursor.executemany(sql_insert, horarios)
 
+def inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos):
+
+    estoque = []
+
+    for farmacia_id in mapa_farmacias.values():
+        for medicamento_id in mapa_medicamentos.values():
+            quantidade = random.randint(ESTOQUE_MIN, ESTOQUE_MAX)
+
+            qtd_medicamentos_farmacias = {
+                "farmacia_id": farmacia_id,
+                "medicamento_id": medicamento_id,
+                "quantidade": quantidade
+            }
+
+            estoque.append(qtd_medicamentos_farmacias)
+
+    sql_insert = "INSERT INTO estoque (farmacia_id, medicamento_id, quantidade) VALUES (%(farmacia_id)s, %(medicamento_id)s, %(quantidade)s)"
+    cursor.executemany(sql_insert, estoque)
 
 
 def limpar_tabelas(cursor):
@@ -182,9 +199,12 @@ def limpar_tabelas(cursor):
 if __name__ == "__main__":
     with obter_conexao() as conexao:
         with conexao.cursor() as cursor:
+            #random.seed(SEED)
             limpar_tabelas(cursor)
-            #mapa_bairros = inserir_bairros(cursor) # 2. chamar inserir_bairros, guardando o mapa
-            #mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)# 3. chamar inserir_farmacias, passando o cursor e o mapa dos bairros, guardando o novo mapa
-            # horarios = inserir_horarios(cursor, mapa_farmacias)
+            mapa_bairros = inserir_bairros(cursor) 
+            mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
+            mapa_medicamentos = inserir_medicamentos(cursor)
+            inserir_horarios(cursor, mapa_farmacias)
+            inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
             conexao.commit() # 4. commit
-            #print(mapa_bairros, mapa_farmacias) # 5. print dos dois mapas, para conferir
+            #print(mapa_bairros, mapa_farmacias)
