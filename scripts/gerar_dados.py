@@ -288,14 +288,15 @@ def gerar_historico(cursor):
 
 
 def limpar_tabelas(cursor):
-    """Apaga todos os dados das tabelas e reinicia os ids, para gerar tudo do zero."""
+    """
+    apaga todos os dados das tabelas e reinicia os ids, para gerar tudo do zero
+    """
 
-    # Ordem inversa das chaves estrangeiras: quem referencia sai primeiro
     tabelas = ["relatos", "estoque", "horarios", "farmacias", "medicamentos", "bairros"]
 
     for tabela in tabelas:
         cursor.execute(f"DELETE FROM {tabela}")
-        # Faz os ids voltarem a começar do 1
+        
         cursor.execute(f"ALTER TABLE {tabela} AUTO_INCREMENT = 1")
 
 
@@ -304,13 +305,13 @@ if __name__ == "__main__":
     with obter_conexao() as conexao:
         random.seed(SEED)
         with conexao.cursor() as cursor:
-            #limpar_tabelas(cursor)
+            limpar_tabelas(cursor)
             #mapa_bairros = inserir_bairros(cursor) 
             #mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
             #mapa_medicamentos = inserir_medicamentos(cursor)
             #inserir_horarios(cursor, mapa_farmacias)
             #inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
-            gerar_historico(cursor)
+            #gerar_historico(cursor)
             conexao.commit()
             
             #print(mapa_bairros, mapa_farmacias, mapa_medicamentos)
