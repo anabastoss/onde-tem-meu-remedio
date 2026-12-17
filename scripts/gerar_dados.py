@@ -4,6 +4,15 @@ from conexao import obter_conexao
 SEED = 0
 random.seed(SEED)
 
+HORARIO_SEMANA = ("08:00:00", "20:00:00")
+HORARIO_SABADO = ("08:00:00", "13:00:00")
+FARMACIAS_24H = ["Vida Plena", "Cuidar Mais Boa Vista"]
+
+ESTOQUE_MIN = 0
+ESTOQUE_MAX = 50
+CHANCE_FALTA = 0.15
+DIAS_HISTORICO = 30
+
 BAIRROS = [
     {"nome": "Centro"},
     {"nome": "Jardim das Palmeiras"},
@@ -81,25 +90,7 @@ def inserir_bairros(cursor):
 
     return mapa_bairros
 
-def inserir_medicamentos(cursor):
-
-    sql_insert = "INSERT INTO medicamentos (nome, apresentacao) VALUES (%(nome)s, %(apresentacao)s)"
-    cursor.executemany(sql_insert, MEDICAMENTOS)
-
-    sql_select = "SELECT id, nome, apresentacao FROM medicamentos"
-    cursor.execute(sql_select)
-
-    linhas = cursor.fetchall()
-
-    mapa_medicamentos = {}
-
-    for id_medicamento, nome, apresentacao in linhas:
-        mapa_medicamentos[(nome, apresentacao)] = id_medicamento
-
-    return mapa_medicamentos
-
 def inserir_farmacias(cursor, mapa_bairros):
-    
     farmacias = []
 
     for ficha in FARMACIAS:
@@ -131,12 +122,69 @@ def inserir_farmacias(cursor, mapa_bairros):
 
     return mapa_farmacias
 
+def inserir_medicamentos(cursor):
+
+    sql_insert = "INSERT INTO medicamentos (nome, apresentacao) VALUES (%(nome)s, %(apresentacao)s)"
+    cursor.executemany(sql_insert, MEDICAMENTOS)
+
+    sql_select = "SELECT id, nome, apresentacao FROM medicamentos"
+    cursor.execute(sql_select)
+
+    linhas = cursor.fetchall()
+
+    mapa_medicamentos = {}
+
+    for id_medicamento, nome, apresentacao in linhas:
+        mapa_medicamentos[(nome, apresentacao)] = id_medicamento
+
+    return mapa_medicamentos
+
+def inserir_horarios(cursor, mapa_farmacias):
+
+    horarios = []
+
+    for nome, farmacia_id in mapa_farmacias.items():
+        for dia in range(7):
+            if nome in FARMACIAS_24H:
+                abre, fecha = "00:00:00", "23:59:59"
+            elif dia <= 4:
+                abre, fecha = HORARIO_SEMANA
+            elif dia == 5:
+                abre, fecha = HORARIO_SABADO
+            else:
+                continue
+
+            horarios_farmacia = {
+                "farmacia_id": farmacia_id,
+                "dia_semana": dia,
+                "abre": abre,
+                "fecha": fecha
+            }
+
+            horarios.append(horarios_farmacia)
+
+    sql_insert = "INSERT INTO horarios (farmacia_id, dia_semana, abre, fecha) VALUES (%(farmacia_id)s, %(dia_semana)s, %(abre)s, %(fecha)s)"
+    cursor.executemany(sql_insert, horarios)
+
+
+
+def limpar_tabelas(cursor):
+    """Apaga todos os dados das tabelas e reinicia os ids, para gerar tudo do zero."""
+
+    # Ordem inversa das chaves estrangeiras: quem referencia sai primeiro
+    tabelas = ["relatos", "estoque", "horarios", "farmacias", "medicamentos", "bairros"]
+
+    for tabela in tabelas:
+        cursor.execute(f"DELETE FROM {tabela}")
+        # Faz os ids voltarem a começar do 1
+        cursor.execute(f"ALTER TABLE {tabela} AUTO_INCREMENT = 1")
 
 if __name__ == "__main__":
     with obter_conexao() as conexao:
         with conexao.cursor() as cursor:
-            # 1. (depois) limpar_tabelas
-            mapa_bairros = inserir_bairros(cursor) # 2. chamar inserir_bairros, guardando o mapa
-            mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)# 3. chamar inserir_farmacias, passando o cursor e o mapa dos bairros, guardando o novo mapa
+            limpar_tabelas(cursor)
+            #mapa_bairros = inserir_bairros(cursor) # 2. chamar inserir_bairros, guardando o mapa
+            #mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)# 3. chamar inserir_farmacias, passando o cursor e o mapa dos bairros, guardando o novo mapa
+            # horarios = inserir_horarios(cursor, mapa_farmacias)
             conexao.commit() # 4. commit
-            print(mapa_bairros, mapa_farmacias) # 5. print dos dois mapas, para conferir
+            #print(mapa_bairros, mapa_farmacias) # 5. print dos dois mapas, para conferir
