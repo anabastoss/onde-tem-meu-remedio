@@ -1,4 +1,5 @@
 import random
+from datetime import date, datetime, time, timedelta
 from conexao import obter_conexao
 
 SEED = 0
@@ -9,8 +10,12 @@ FARMACIAS_24H = ["Vida Plena", "Cuidar Mais Boa Vista"]
 
 ESTOQUE_MIN = 0
 ESTOQUE_MAX = 50
+
 CHANCE_FALTA = 0.15
+RELATOS_POR_FALTA = (1, 3)
 DIAS_HISTORICO = 30
+
+
 
 BAIRROS = [
     {"nome": "Centro"},
@@ -24,6 +29,8 @@ BAIRROS = [
     {"nome": "Boa Vista Alta"},
     {"nome": "Cidade Nova"},
 ]
+
+
 
 FARMACIAS = [
     # Centro
@@ -63,6 +70,8 @@ FARMACIAS = [
     {"nome": "Ponto da Saúde Cidade Nova", "bairro": "Cidade Nova", "endereco": "Rua dos Pioneiros, 140"},
 ]
 
+
+
 MEDICAMENTOS = [
     {"nome": "Cloridrato de metformina", "apresentacao": "500 mg"},
     {"nome": "Cloridrato de metformina", "apresentacao": "500 mg, ação prolongada"},
@@ -72,7 +81,12 @@ MEDICAMENTOS = [
     {"nome": "Insulina humana", "apresentacao": "100 UI/ml"}
 ]
 
+
+
 def inserir_bairros(cursor):
+    """
+    recebe cursor e retorna o mapa_bairros (nome: id), além de popular a tabela bairros no banco
+    """
     
     sql_insert = "INSERT INTO bairros (nome) VALUES (%(nome)s)"
     cursor.executemany(sql_insert, BAIRROS)
@@ -89,7 +103,13 @@ def inserir_bairros(cursor):
 
     return mapa_bairros
 
+
+
 def inserir_farmacias(cursor, mapa_bairros):
+    """
+    recebe cursor e mapa_bairros. retorna o mapa_farmacias (nome: id) e popula a tabela farmacias no banco
+    """
+
     farmacias = []
 
     for ficha in FARMACIAS:
@@ -121,7 +141,12 @@ def inserir_farmacias(cursor, mapa_bairros):
 
     return mapa_farmacias
 
+
+
 def inserir_medicamentos(cursor):
+    """
+    recebe cursor e retorna mapa_medicamentos (nome: id), além de popular a tabela medicamentos no banco
+    """
 
     sql_insert = "INSERT INTO medicamentos (nome, apresentacao) VALUES (%(nome)s, %(apresentacao)s)"
     cursor.executemany(sql_insert, MEDICAMENTOS)
@@ -138,7 +163,12 @@ def inserir_medicamentos(cursor):
 
     return mapa_medicamentos
 
+
+
 def inserir_horarios(cursor, mapa_farmacias):
+    """
+    recebe cursor e mapa_farmacias. gera o horário de funcionamento de cada farmácia (dia da semana, abertura, fechamento) e popula a tabela horarios
+    """
 
     horarios = []
 
@@ -165,7 +195,12 @@ def inserir_horarios(cursor, mapa_farmacias):
     sql_insert = "INSERT INTO horarios (farmacia_id, dia_semana, abre, fecha) VALUES (%(farmacia_id)s, %(dia_semana)s, %(abre)s, %(fecha)s)"
     cursor.executemany(sql_insert, horarios)
 
+
+
 def inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos):
+    """
+    recebe cursor, mapa_farmacias e mapa_medicamentos. escolhe a tabela estoque com farmacia_id, medicamento_id e quantidade (um número sorteado)
+    """
 
     estoque = []
 
@@ -185,6 +220,73 @@ def inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos):
     cursor.executemany(sql_insert, estoque)
 
 
+
+def simular_dia(cursor, data):
+    """
+    simula um dia no banco de dados após receber cursor e data (função gerar_historico()). o estoque é zerado quando o número 
+    sorteado é uma probabilidade de faltar medicamentos menor que 15%, e a tabela relatos é populada com reclamações de falta.
+    """
+
+    sql_select = "SELECT farmacia_id, medicamento_id FROM estoque"
+    cursor.execute(sql_select)
+
+    linhas = cursor.fetchall()
+
+    atualizacoes = []
+    relatos = []
+
+    for farmacia_id, medicamento_id in linhas:
+        if random.random() < CHANCE_FALTA:
+            quantidade = 0
+            n_relatos = random.randint(RELATOS_POR_FALTA[0], RELATOS_POR_FALTA[1])
+
+            for _ in range(n_relatos):
+                hora = random.randint(8, 20)
+                minuto = random.randint(0, 59)
+                momento =  datetime.combine(data, time(hora, minuto))
+
+                relato_descrito = {
+                    "medicamento_id": medicamento_id,
+                    "farmacia_id": farmacia_id,
+                    "criado_em": momento,
+                    "origem": "simulado"
+                }
+
+                relatos.append(relato_descrito)
+        else:
+            quantidade = random.randint(1, ESTOQUE_MAX)
+
+        atualizacoes_medicamentos = {
+            "quantidade": quantidade,
+            "farmacia_id": farmacia_id,
+            "medicamento_id": medicamento_id
+        }
+
+        atualizacoes.append(atualizacoes_medicamentos)
+
+    sql_update = "UPDATE estoque SET quantidade = %(quantidade)s WHERE farmacia_id = %(farmacia_id)s AND medicamento_id = %(medicamento_id)s"
+    cursor.executemany(sql_update, atualizacoes)
+
+    if relatos:
+        sql_insert = "INSERT INTO relatos (medicamento_id, farmacia_id, criado_em, origem) VALUES (%(medicamento_id)s, %(farmacia_id)s, %(criado_em)s, %(origem)s)"
+        cursor.executemany(sql_insert, relatos)
+
+
+
+def gerar_historico(cursor):
+    """
+    gera um período de 1 mês passado com base na data atual.
+    """
+
+    hoje = date.today()
+
+    for i in range(DIAS_HISTORICO, -1, -1):
+        data = hoje - timedelta(days=i)
+        simular_dia(cursor, data)
+
+
+
+
 def limpar_tabelas(cursor):
     """Apaga todos os dados das tabelas e reinicia os ids, para gerar tudo do zero."""
 
@@ -196,15 +298,19 @@ def limpar_tabelas(cursor):
         # Faz os ids voltarem a começar do 1
         cursor.execute(f"ALTER TABLE {tabela} AUTO_INCREMENT = 1")
 
+
+
 if __name__ == "__main__":
     with obter_conexao() as conexao:
+        random.seed(SEED)
         with conexao.cursor() as cursor:
-            #random.seed(SEED)
-            limpar_tabelas(cursor)
-            mapa_bairros = inserir_bairros(cursor) 
-            mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
-            mapa_medicamentos = inserir_medicamentos(cursor)
-            inserir_horarios(cursor, mapa_farmacias)
-            inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
-            conexao.commit() # 4. commit
-            #print(mapa_bairros, mapa_farmacias)
+            #limpar_tabelas(cursor)
+            #mapa_bairros = inserir_bairros(cursor) 
+            #mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
+            #mapa_medicamentos = inserir_medicamentos(cursor)
+            #inserir_horarios(cursor, mapa_farmacias)
+            #inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
+            gerar_historico(cursor)
+            conexao.commit()
+            
+            #print(mapa_bairros, mapa_farmacias, mapa_medicamentos)
