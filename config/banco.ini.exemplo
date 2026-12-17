@@ -3,3 +3,6 @@ host = host
 usuario = usuario
 senha = senha
 banco = banco
+
+[saida]
+pasta = site/dados
