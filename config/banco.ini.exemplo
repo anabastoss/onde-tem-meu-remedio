@@ -1,0 +1,5 @@
+[mysql]
+host = host
+usuario = usuario
+senha = senha
+banco = banco
