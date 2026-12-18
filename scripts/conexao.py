@@ -3,7 +3,6 @@ import configparser
 import pymysql
 
 PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))
-print(PASTA_SCRIPTS)
 
 PASTA_PROJETO = os.path.dirname(PASTA_SCRIPTS)
 
