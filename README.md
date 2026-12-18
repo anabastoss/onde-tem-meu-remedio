@@ -77,7 +77,11 @@ Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidad
 
 Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS, seja em uma UBS ou em uma farmácia credenciada ao Programa Farmácia Popular.
 
-A lista de medicamentos foi obtida após consulta ao Programa Farmácia Popular do Brasil - PFPB e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
+Ou seja, o projeto não busca resolver a origem do problema logístico e admnistrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, ao invés de o paciente realizar diversos telefonemas ou se deslocar até várias unidades, ele pode verificar a tendência do estoque na unidade através de uma única aplicação.
+
+O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na unidade visitada, o paciente pode registrar uma reclamação (chamamos no projeto de "relato") sobre a falta, indicando o medicamento e a unidade.
+
+A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Popular do Brasil - PFPB e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
 
 | Medicamento | Apresentação |
 |---|---|
