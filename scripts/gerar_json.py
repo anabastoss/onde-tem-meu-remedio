@@ -1,4 +1,5 @@
-"""Lê o banco e gera o arquivo JSON que a página de consulta usa.
+"""
+Lê o banco e gera o arquivo JSON que a página de consulta usa.
 
 A página serve a uma pessoa com diabetes que quer saber, antes de sair de
 casa, se uma farmácia do seu bairro tem o medicamento de que ela precisa.
@@ -24,11 +25,10 @@ from datetime import datetime
 from conexao import CAMINHO_CONFIG, PASTA_PROJETO, obter_conexao
 
 
-LIMITE_ESTOQUE_BAIXO = 10   # de 1 até este valor (sem incluí-lo): "estoque baixo"
-JANELA_AVISOS_DIAS = 7      # avisos de falta considerados "recentes"
+LIMITE_ESTOQUE_BAIXO = 10
+JANELA_AVISOS_DIAS = 7
 NOMES_DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 
-# Código (para a página decidir cor e ícone) e texto (para a pessoa ler)
 SITUACOES = {
     "em_falta": "Em falta",
     "estoque_baixo": "Estoque baixo",
@@ -36,12 +36,10 @@ SITUACOES = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Regras e formatação
-# ---------------------------------------------------------------------------
-
 def situacao(quantidade):
-    """Transforma a quantidade em estoque no código da situação."""
+    """
+    transforma a quantidade em estoque no código da situação
+    """
     if quantidade == 0:
         return "em_falta"
     if quantidade < LIMITE_ESTOQUE_BAIXO:
@@ -49,22 +47,22 @@ def situacao(quantidade):
     return "disponivel"
 
 
-def formatar_hora(valor):
-    """Converte o horário que vem do banco em texto 'HH:MM'.
 
-    O pymysql devolve colunas TIME como timedelta (duração desde 00:00).
+def formatar_hora(valor):
+    """
+    converte o horário que vem do banco em texto 'HH:MM'
+    o pymysql devolve colunas TIME como timedelta (duração desde 00:00)
     """
     total_minutos = int(valor.total_seconds()) // 60
     horas, minutos = divmod(total_minutos, 60)
     return f"{horas:02d}:{minutos:02d}"
 
 
-# ---------------------------------------------------------------------------
-# Leitura do banco
-# ---------------------------------------------------------------------------
 
 def buscar_horarios(cursor):
-    """Devolve: id da farmácia -> lista de horários de funcionamento."""
+    """
+    devolve: id da farmácia -> lista de horários de funcionamento.
+    """
     cursor.execute(
         "SELECT farmacia_id, dia_semana, abre, fecha "
         "FROM horarios ORDER BY farmacia_id, dia_semana"
@@ -78,6 +76,7 @@ def buscar_horarios(cursor):
             "fecha": formatar_hora(fecha),
         })
     return horarios
+
 
 
 def buscar_avisos_recentes(cursor):
@@ -98,8 +97,11 @@ def buscar_avisos_recentes(cursor):
     }
 
 
+
 def montar_consulta(cursor):
-    """Monta os dados da página: bairro -> farmácia -> medicamento."""
+    """
+    monta os dados da página: bairro -> farmácia -> medicamento
+    """
     horarios = buscar_horarios(cursor)
     avisos = buscar_avisos_recentes(cursor)
 
@@ -113,7 +115,6 @@ def montar_consulta(cursor):
         "ORDER BY b.nome, f.nome, m.nome, m.apresentacao"
     )
 
-    # bairro -> (id da farmácia -> dados da farmácia)
     bairros = {}
     for (nome_bairro, farmacia_id, nome_farmacia, endereco,
          medicamento_id, nome_medicamento, apresentacao, quantidade) in cursor.fetchall():
@@ -140,7 +141,7 @@ def montar_consulta(cursor):
             "ultimo_aviso": ultimo_aviso.strftime("%Y-%m-%d %H:%M") if ultimo_aviso else None,
         })
 
-    # Medicamentos, para a pessoa escolher o seu (sem repetir)
+
     cursor.execute("SELECT id, nome, apresentacao FROM medicamentos ORDER BY nome, apresentacao")
     medicamentos = [
         {"id": id_medicamento, "nome": nome, "apresentacao": apresentacao}
@@ -157,14 +158,11 @@ def montar_consulta(cursor):
     }
 
 
-# ---------------------------------------------------------------------------
-# Saída
-# ---------------------------------------------------------------------------
 
 def ler_pasta_saida():
-    """Lê do banco.ini a pasta onde o JSON deve ser gravado.
-
-    Aceita caminho absoluto ou relativo à pasta do projeto.
+    """
+    lê do banco.ini a pasta onde o JSON deve ser gravado
+    aceita caminho absoluto ou relativo à pasta do projeto
     """
     config = configparser.ConfigParser()
     config.read(CAMINHO_CONFIG, encoding="utf-8")
@@ -180,10 +178,12 @@ def ler_pasta_saida():
     return pasta
 
 
-def salvar_json(dados, nome_arquivo, pasta):
-    """Grava os dados em JSON, com a data e a hora da atualização.
 
-    Grava primeiro num arquivo temporário e só depois troca pelo definitivo,
+def salvar_json(dados, nome_arquivo, pasta):
+    """
+    grava os dados em JSON, com a data e a hora da atualização.
+
+    grava primeiro num arquivo temporário e só depois troca pelo definitivo,
     para a página nunca ler um arquivo pela metade.
     """
     dados = {"atualizado_em": datetime.now().strftime("%Y-%m-%d %H:%M"), **dados}
@@ -196,6 +196,7 @@ def salvar_json(dados, nome_arquivo, pasta):
         json.dump(dados, arquivo, ensure_ascii=False, indent=2, default=str)
 
     os.replace(caminho_temporario, caminho)
+
 
 
 if __name__ == "__main__":
