@@ -3,7 +3,7 @@
 
 **Acesse a página:** [Onde tem o meu remédio?](https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br)
 
-> Todos os dados deste projeto são fictícios: a cidade, os bairros, as farmácias, as UBS, o estoque e os avisos. Este projeto não substitui a orientação de um profissional de saúde.
+> **Sobre os dados:** a cidade, os bairros, as farmácias, as UBS, o estoque e os avisos são fictícios. Nenhum dado pessoal ou de saúde de pessoas reais foi usado. Os únicos dados reais são os nomes dos medicamentos e insumos, porque eles fazem parte da solução: vêm de listas públicas (o Programa Farmácia Popular do Brasil e a Lei nº 11.347/2006) e são os itens que as pessoas com diabetes de fato procuram. Este projeto não substitui a orientação de um profissional de saúde.
 
 ## Ferramentas e arquitetura
 
@@ -127,7 +127,7 @@ A ideia de incluir as UBS e os insumos veio de uma pessoa com diabetes que testo
 
 ## Dados utilizados
 
-Todos os dados são fictícios e foram criados para este projeto. Eles se dividem em dois grupos:
+A cidade, os locais, o estoque e os avisos são fictícios e foram criados para este projeto. A exceção são os medicamentos e insumos, que são reais e vêm de listas públicas. Os dados se dividem em dois grupos:
 
 **Dados cadastrais (escritos à mão, no `gerar_dados.py`):**
 - **Cidade:** Santa Aurora, uma cidade inventada.
