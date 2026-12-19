@@ -9,6 +9,7 @@ CREATE TABLE farmacias (
     nome VARCHAR(150) NOT NULL,
     bairro_id INT UNSIGNED NOT NULL,
     endereco VARCHAR(150) NOT NULL,
+    tipo ENUM('farmacia', 'ubs') NOT NULL DEFAULT 'farmacia',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     FOREIGN KEY (bairro_id) REFERENCES bairros (id)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -28,6 +29,7 @@ CREATE TABLE medicamentos (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY NOT NULL,
     nome VARCHAR(150) NOT NULL,
     apresentacao VARCHAR(150) NOT NULL,
+    categoria ENUM('medicamento', 'insumo') NOT NULL DEFAULT 'medicamento',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
     UNIQUE (nome, apresentacao)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
