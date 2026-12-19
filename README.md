@@ -1,7 +1,7 @@
 # onde-tem-meu-remedio
 "Onde tem o meu remédio?" é uma página em que a pessoa com diabetes escolhe o bairro, vê em quais farmácias e UBS cada medicamento ou insumo está disponível hoje e pode avisar quando não encontra.
 
-**Acesse a página:** https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br
+**Acesse a página:** [Onde tem o meu remédio?](https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br)
 
 > Todos os dados deste projeto são fictícios: a cidade, os bairros, as farmácias, as UBS, o estoque e os avisos. Este projeto não substitui a orientação de um profissional de saúde.
 
@@ -68,9 +68,9 @@ flowchart TB
 
 ## Escolha do tema
 
-A diabetes é definida pela [Sociedade Brasileira de Diabetes](https://diabetes.org.br/) como "uma doença crônica na qual o corpo não produz insulina ou não consegue empregar adequadamente a insulina que produz". Pessoas de todas as idades e gêneros podem desenvolver a doença, e o Ministério da Saúde alerta que o surgimento da mesma é multifatorial, com maior risco para hábitos alimentares inadequados, sedentarismo, tendências hereditárias, entre outros.
+O diabetes é definido pela [Sociedade Brasileira de Diabetes](https://diabetes.org.br/) como "uma doença crônica na qual o corpo não produz insulina ou não consegue empregar adequadamente a insulina que produz". Pessoas de todas as idades e gêneros podem desenvolver a doença, e o Ministério da Saúde alerta que o surgimento da doença é multifatorial, com maior risco para hábitos alimentares inadequados, sedentarismo, tendências hereditárias, entre outros.
 
-Com base nas diretrizes usadas no Brasil, estes são alguns dos diagnósticos mais comuns no espectro da diabetes:
+Com base nas diretrizes usadas no Brasil, estes são alguns dos diagnósticos mais comuns no espectro do diabetes:
 
 | Tipo | Descrição |
 |---|---|
@@ -81,15 +81,15 @@ Com base nas diretrizes usadas no Brasil, estes são alguns dos diagnósticos ma
 
 Fonte: Ministério da Saúde, página "Diabetes" (gov.br), consultada em 16/12/2026.
 
-Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidade ao tratamento da doença, e uma deles é a frequente indisponibilidade de medicamentos pelo SUS, como cita a [Agência Câmara](https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/) em publicação oficial no portal da Câmara dos Deputados. 
+Os pacientes com diabetes enfrentam diversas dificuldades para dar continuidade ao tratamento da doença, e uma delas é a frequente indisponibilidade de medicamentos pelo SUS, como cita a [Agência Câmara](https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/) em publicação oficial no portal da Câmara dos Deputados.
 
-Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS em uma farmácia credenciada ao Programa Farmácia Popular ou em uma Unidade Básica de Saúde (UBS).
+Este projeto sugere uma ferramenta de consulta pública, em especial para o paciente diabético, em que ele pode escolher um bairro e ver a disponibilidade de um medicamento ou insumo fornecido pelo SUS em uma Unidade Básica de Saúde (UBS) ou em uma farmácia credenciada ao Programa Farmácia Popular do Brasil, do Governo Federal.
 
-Ou seja, o projeto não busca resolver a origem do problema logístico e admnistrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, ao invés de o paciente realizar diversos telefonemas ou se deslocar até várias farmácias, ele pode verificar a situação do estoque em cada farmácia através de uma única aplicação.
+Ou seja, o projeto não busca resolver a origem do problema logístico e administrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, em vez de fazer diversos telefonemas ou se deslocar até várias farmácias e UBS, o paciente pode verificar a situação do estoque de cada local em uma única aplicação.
 
-O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na farmácia visitada, o paciente pode enviar um aviso de falta, indicando o medicamento e a farmácia. No banco de dados, esses avisos ficam guardados na tabela relatos. Na página, os avisos dos últimos 7 dias ficam visíveis para outros pacientes, que podem saber quais farmácias apresentaram falta antes de sair de casa. Num sistema real, esses avisos também poderiam ajudar quem gerencia o fornecimento a perceber onde os medicamentos estão faltando e reabastecer mais rápido.
+O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, quando o medicamento ou insumo estiver em falta no local visitado, o paciente pode enviar um aviso, indicando o item e o local. No banco de dados, esses avisos ficam guardados na tabela `relatos`. Na página, os avisos dos últimos 7 dias ficam visíveis para outros pacientes, que podem saber quais locais apresentaram falta antes de sair de casa. Num sistema real, esses avisos também poderiam ajudar quem gerencia o fornecimento a perceber onde os itens estão faltando e reabastecer mais rápido.
 
-A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Popular do Brasil - PFPB e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
+A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Popular do Brasil (PFPB) e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
 
 | Medicamento | Apresentação |
 |---|---|
@@ -116,13 +116,13 @@ A ideia de incluir as UBS e os insumos veio de uma pessoa com diabetes que testo
 
 - **Consultar por bairro:** a pessoa escolhe o bairro e vê as farmácias do Programa Farmácia Popular e as UBS da região, cada uma com uma etiqueta indicando o tipo.
 - **Filtrar por medicamento ou insumo:** o menu separa os itens em dois grupos. Ao escolher um insumo, aparecem só as UBS, que são onde ele é distribuído.
-- **Ver a situação de cada medicamento:** disponível, estoque baixo ou em falta.
-- **Esconder o que está em falta:** a opção "Só com estoque disponível" mostra apenas as farmácias que têm o remédio (inclusive as com estoque baixo, que ainda têm para vender).
-- **Saber se a farmácia está aberta agora** e consultar o horário de funcionamento da semana.
-- **Ver avisos de outros usuários:** quantas pessoas avisaram que faltou um remédio naquela farmácia nos últimos 7 dias, e quando foi o último aviso.
-- **Avisar quando não encontrar um remédio:** sem cadastro e sem nenhum dado pessoal.
+- **Ver a situação de cada item:** disponível, estoque baixo ou em falta.
+- **Esconder o que está em falta:** a opção "Só com estoque disponível" mostra apenas os locais que têm o item (inclusive os com estoque baixo, que ainda têm para entregar).
+- **Saber se o local está aberto agora** e consultar o horário de funcionamento da semana.
+- **Ver avisos de outros usuários:** quantas pessoas avisaram que faltou um item naquela farmácia ou UBS nos últimos 7 dias, e quando foi o último aviso.
+- **Avisar quando não encontrar um item:** tocando no botão vermelho ao lado dele, sem cadastro e sem nenhum dado pessoal. A página explica como fazer isso logo na introdução e em cada cartão.
 - **Aumentar ou diminuir o texto** com os botões A- e A+.
-- **Tradução para Libras:** com o VLibras, ferramenta do governo federal, a pessoa clica no botão flutuante e depois em qualquer texto da página para vê-lo traduzido por um avatar em Língua Brasileira de Sinais.
+- **Tradução para Libras:** com o VLibras, ferramenta do Governo Federal, a pessoa clica no botão flutuante e depois em qualquer texto da página para vê-lo traduzido por um avatar em Língua Brasileira de Sinais.
 - **Informação atualizada:** o estoque simulado muda todo dia, e a página é atualizada de hora em hora.
 
 ## Dados utilizados
@@ -152,11 +152,11 @@ Os avisos enviados pela página ficam marcados como `formulario`, e os sorteados
 - **Dados fictícios, sem análise.** Como os dados são sorteados e não existe informação externa que dê contexto a eles, o projeto não faz rankings, gráficos ou comparações entre bairros. Qualquer conclusão tirada desses números seria falsa. Tudo que está no `consulta.json` serve diretamente à pessoa que consulta a página.
 - **Foco na disponibilidade de medicamentos e insumos.** A ideia inicial incluía outros assuntos, como especialistas e planos de saúde, mas o escopo foi reduzido para resolver bem um problema só: saber se o que a pessoa precisa está disponível antes de sair de casa.
 - **A página não acessa o banco diretamente.** O `gerar_json.py` lê o banco de hora em hora e escreve um arquivo estático, o `consulta.json`, que é o que a página lê. Isso deixa o site mais leve e seguro, porque o banco nunca fica exposto. O custo é um atraso de até 1 hora entre uma mudança no banco e o que aparece na página.
-- **O aviso não pede nenhum dado pessoal.** O formulário só envia os números da farmácia e do medicamento, escolhidos em listas fechadas, sem campo de texto livre. O `relato.py` confere se a combinação existe antes de gravar, e as consultas ao banco são parametrizadas.
+- **O aviso não pede nenhum dado pessoal.** O formulário só envia os números do local e do item, escolhidos em listas fechadas, sem campo de texto livre. O `relato.py` confere se a combinação existe antes de gravar, e as consultas ao banco são parametrizadas.
 - **Os avisos não são verificados.** Qualquer pessoa pode enviar um aviso, e não há proteção contra envios repetidos. Num sistema real, seria preciso algum controle para evitar abusos.
 - **Os números são absolutos.** A página mostra quantos avisos chegaram, e não uma taxa ou porcentagem.
 - **O botão de aviso só lembra o que foi enviado enquanto a página está aberta.** Ao recarregar, ele volta ao estado inicial.
-- **O estoque não vem de uma fonte real.** Num sistema de verdade, essa informação viria das próprias farmácias ou da Secretaria de Saúde.
+- **O estoque não vem de uma fonte real.** Num sistema de verdade, essa informação viria das próprias farmácias, das UBS ou da Secretaria de Saúde.
 
 ## Como rodar
 
@@ -195,7 +195,8 @@ O botão de aviso só funciona no servidor, onde o `relato.py` roda como CGI.
   0 * * * *   /usr/bin/python3 ~/scripts/gerar_json.py >> ~/logs/gerar_json.log 2>&1
   ```
 
-**Ações que evitam que o projeto quebre:**
+**Lições aprendidas no caminho:**
 - **Os arquivos `.py` precisam ter final de linha LF**, e não CRLF (o padrão do Windows). Com CRLF, o servidor não reconhece a primeira linha do script e o CGI responde com erro 500 (`bad interpreter`). O `.gitattributes` do projeto garante o LF.
 - **Não edite os arquivos `.py` no editor do cPanel**, porque ele volta a colocar o CRLF.
+- **Num script CGI, qualquer `print` fora do lugar quebra a resposta**, inclusive um `print` esquecido num módulo importado.
 - **Para acessar o banco da HostGator do seu computador**, libere o seu IP em "Remote Database Access" no cPanel e use o IP compartilhado do servidor como `host`. Quando o seu IP muda, é preciso liberar o novo.
