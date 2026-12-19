@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onde tem o meu remédio?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/rawline" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-results: #F5F7FA;
+      --bg-subtle: #F8FAFC;
+      --border-light: #E2E8F0;
+      --border-input: #CBD5E1;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --brand-dark: #071D41;
+      --brand-primary: #1351B4;
+      --brand-hover-bg: #EDF5FF;
+
+      --ok-text: #0B6E4F;
+      --ok-bg: #E6F4EF;
+      --low-text: #8B158E;
+      --low-bg: #F8EAF8;
+      --out-text: #A61C3C;
+      --out-bg: #FDECEF;
+
+      --foto-fundo: url('img/fundo.jpg');
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Rawline', 'Raleway', system-ui, -apple-system, Arial, sans-serif;
+      font-variant-numeric: lining-nums;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      background-color: var(--bg-results);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      top: 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Superfície branca superior unificada */
+    .faixa-branca {
+      background-color: var(--bg-page);
+      position: relative;
+      z-index: 10;
+      margin-bottom: -1px; /* cobre a linha de 1px que o navegador às vezes deixa na borda da foto */
+    }
+
+    /* Barra superior discreta */
+    .topbar {
+      padding-top: 14px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      min-height: 44px;
+    }
+
+    .nav-link {
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 8px 4px;
+    }
+
+    .nav-link:hover {
+      color: var(--brand-dark);
+      text-decoration: underline;
+    }
+
+    .controle-fonte {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-input);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .btn-fonte {
+      background: #FFFFFF;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-width: 40px;
+      min-height: 36px;
+      padding: 0 10px;
+      cursor: pointer;
+    }
+
+    .btn-fonte + .btn-fonte {
+      border-left: 1px solid var(--border-input);
+    }
+
+    .btn-fonte:hover:not(:disabled) {
+      background-color: var(--brand-hover-bg);
+      color: var(--brand-primary);
+    }
+
+    .btn-fonte:disabled {
+      color: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    /* Cabeçalho com logo e apresentação curta */
+    header {
+      padding: 16px 0 0;
+    }
+
+    .titulo-grupo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 8px;
+    }
+
+    .logo-projeto {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      font-weight: 500;
+      color: var(--brand-dark);
+      letter-spacing: -0.015em;
+    }
+
+    .subtitulo {
+      margin: 0;
+      max-width: 640px;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Banners de confirmação / erro */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      margin-top: 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .banner-sucesso {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .banner-erro {
+      background-color: var(--out-bg);
+      color: var(--out-text);
+    }
+
+    .banner-conteudo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-conteudo svg {
+      flex-shrink: 0;
+    }
+
+    .banner-fechar {
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .banner-fechar:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* Barra de filtros com dropdown customizado */
+    .filtros {
+      padding: 24px 0 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .campo-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-input);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dropdown-btn:hover:not(:disabled) {
+      background-color: #FFFFFF;
+      border-color: #94A3B8;
+    }
+
+    .dropdown-btn[aria-expanded="true"] {
+      background-color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+
+    .dropdown-btn:disabled {
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .dropdown-btn-texto {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dropdown-seta {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown-btn[aria-expanded="true"] .dropdown-seta {
+      transform: rotate(180deg);
+      color: var(--brand-primary);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .dropdown-menu.aberto {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .dropdown-opcao {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9375rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .dropdown-opcao:hover,
+    .dropdown-opcao.foco {
+      background-color: var(--bg-subtle);
+    }
+
+    .dropdown-opcao[aria-selected="true"] {
+      background-color: var(--brand-hover-bg);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    .dropdown-check {
+      flex-shrink: 0;
+      color: var(--brand-primary);
+      opacity: 0;
+    }
+
+    .dropdown-opcao[aria-selected="true"] .dropdown-check {
+      opacity: 1;
+    }
+
+    /* Switch moderno para "Só com estoque disponível" */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 0 4px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .switch-trilha {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      background-color: #CBD5E1;
+      border-radius: 999px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-trilha::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-input:checked + .switch-trilha {
+      background-color: var(--brand-primary);
+    }
+
+    .switch-input:checked + .switch-trilha::after {
+      transform: translateX(18px);
+    }
+
+    .switch-input:focus-visible + .switch-trilha {
+      outline: 3px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    /* Área de resultados com a foto de fundo */
+    main {
+      flex: 1;
+      /* Espaço maior que a transição (52px), para nada encostar no degradê */
+      padding: 76px 0 88px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-page);
+      /* Transição curta: branco, azul claro e então a foto */
+      --esmaecer:
+        #FFFFFF 0,
+        #FFFFFF 1px,
+        rgba(231, 238, 250, 0.96) 10px,
+        rgba(186, 206, 240, 0.7) 22px,
+        rgba(120, 160, 225, 0.32) 34px,
+        rgba(19, 81, 180, 0.08) 44px,
+        rgba(19, 81, 180, 0) 52px;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* Nas bordas, a foto passa por um azul bem claro antes do branco (sem faixa acinzentada) */
+      background-image:
+        linear-gradient(to bottom, var(--esmaecer)),
+        linear-gradient(to top, var(--esmaecer)),
+        var(--foto-fundo);
+      background-size: 100% 100%, 100% 100%, cover;
+      background-position: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main > .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .resultados-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      margin-bottom: 20px;
+      padding: 14px 20px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .contagem {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .meta-discreta {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .estado-texto {
+      margin: 0;
+      padding: 20px 24px;
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    .lista-farmacias {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Cartão de Farmácia */
+    .cartao {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cartao-topo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .farmacia-nome {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+
+    .info-icone {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .info-icone svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: #64748B;
+    }
+
+    .horario-linha {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 14px;
+      font-size: 0.9375rem;
+    }
+
+    .horario-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .horario-status svg {
+      flex-shrink: 0;
+    }
+
+    .status-aberto {
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    .status-fechado {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      color: var(--brand-dark);
+    }
+
+    /* Animação suave de deslizar */
+    .expansivel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.24s ease, opacity 0.22s ease;
+    }
+
+    .expansivel.aberto {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .expansivel-conteudo {
+      overflow: hidden;
+    }
+
+    .horarios-lista {
+      margin: 6px 0 0;
+      padding: 12px 16px;
+      background-color: var(--bg-subtle);
+      border-radius: 6px;
+      list-style: none;
+      font-size: 0.9375rem;
+      color: var(--text-main);
+    }
+
+    .horarios-lista li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      max-width: 300px;
+    }
+
+    .horarios-dia {
+      text-transform: capitalize;
+      color: var(--text-muted);
+    }
+
+    /* Resumo compacto */
+    .resumo-estoque {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9375rem;
+    }
+
+    .resumo-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .resumo-ok { color: var(--ok-text); }
+    .resumo-baixo { color: var(--low-text); }
+    .resumo-falta { color: var(--out-text); }
+
+    /* Orientação do × vermelho visível no topo da lista */
+    .legenda-aviso {
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .legenda-x {
+      color: var(--out-text);
+      font-weight: 700;
+    }
+
+    /* Destaque único no modo filtrado */
+    .med-destaque {
+      padding: 14px 0 4px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Lista expansível de medicamentos */
+    .lista-meds {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-med {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .item-med:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    .med-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .med-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .med-nome {
+      font-size: 1rem;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .med-apresentacao {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .med-controles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .situacao {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .situacao-disponivel { color: var(--ok-text); }
+    .situacao-estoque_baixo { color: var(--low-text); }
+    .situacao-em_falta { color: var(--out-text); }
+
+    /* Botão minimalista: só o X vermelho que vira check vermelho */
+    .btn-faltou {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      background-color: transparent;
+      color: var(--out-text);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-faltou:hover:not(:disabled) {
+      background-color: var(--out-bg);
+    }
+
+    .btn-faltou.avisado {
+      background-color: var(--out-bg);
+      cursor: default;
+    }
+
+    .icone-morph {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+    }
+
+    .icone-morph svg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+
+    .icone-morph .icone-x {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .icone-morph .icone-check {
+      opacity: 0;
+      transform: scale(0.4) rotate(-45deg);
+    }
+
+    .btn-faltou.avisado .icone-morph .icone-x {
+      opacity: 0;
+      transform: scale(0.4) rotate(45deg);
+    }
+
+    .btn-faltou.avisado .icone-morph .icone-check {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .avisos-recentes {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Botão discreto para expandir medicamentos */
+    .btn-toggle-meds {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 6px 0;
+      min-height: 44px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-toggle-meds:hover {
+      color: var(--brand-dark);
+      text-decoration: underline;
+    }
+
+    .btn-toggle-meds svg {
+      transition: transform 0.22s ease;
+    }
+
+    .btn-toggle-meds[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    /* Rodapé com espaço para GitHub */
+    footer {
+      background-color: var(--bg-page);
+      margin-top: -1px; /* cobre a linha de 1px que o navegador às vezes deixa na borda da foto */
+      padding: 28px 0 36px;
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-notas p {
+      margin: 0 0 8px;
+    }
+
+    .footer-notas p:last-child {
+      margin-bottom: 0;
+    }
+
+    .link-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .link-github:hover {
+      background-color: var(--brand-hover-bg);
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .expansivel,
+      .icone-morph svg,
+      .btn-toggle-meds svg,
+      .dropdown-menu,
+      .dropdown-seta,
+      .switch-trilha,
+      .switch-trilha::after,
+      .btn-faltou,
+      .link-github {
+        transition: none;
+      }
+    }
+
+    /* Desktop wide */
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+
+      header {
+        padding: 12px 0 0;
+      }
+
+      .logo-projeto {
+        width: 52px;
+        height: 52px;
+      }
+
+      h1 {
+        font-size: 2.125rem;
+      }
+
+      .filtros {
+        grid-template-columns: minmax(220px, 300px) minmax(260px, 360px) auto;
+        gap: 20px;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 32px;
+      }
+
+      .link-github {
+        flex-shrink: 0;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .lista-farmacias {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      .lista-farmacias > .cartao:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 28px) / 2);
+      }
+
+      .cartao {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <div class="faixa-branca">
+    <nav class="topbar" aria-label="Utilitários">
+      <div class="container topbar-inner">
+        <a href="#sobre-dados" class="nav-link">Sobre os dados</a>
+        <div class="controle-fonte" role="group" aria-label="Tamanho da letra">
+          <button type="button" class="btn-fonte" id="btn-fonte-menos" aria-label="Diminuir tamanho da letra">A-</button>
+          <button type="button" class="btn-fonte" id="btn-fonte-mais" aria-label="Aumentar tamanho da letra">A+</button>
+        </div>
+      </div>
+    </nav>
+
+    <header>
+      <div class="container">
+        <div class="titulo-grupo">
+          <img src="img/logo.png" alt="" class="logo-projeto" width="52" height="52">
+          <h1>Onde tem o meu remédio?</h1>
+        </div>
+        <p class="subtitulo">Consulte a disponibilidade de medicamentos para diabetes nas farmácias do seu bairro antes de sair de casa.</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div id="area-banner"></div>
+
+      <section class="filtros" aria-label="Filtros de busca">
+        <div class="campo">
+          <span class="campo-label" id="label-bairro">Bairro</span>
+          <div class="dropdown" id="dropdown-bairro">
+            <button type="button" class="dropdown-btn" id="btn-bairro" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-bairro btn-bairro" disabled>
+              <span class="dropdown-btn-texto">Selecione um bairro</span>
+              <svg class="dropdown-seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="dropdown-menu" id="menu-bairro" role="listbox" aria-labelledby="label-bairro"></ul>
+          </div>
+        </div>
+
+        <div class="campo">
+          <span class="campo-label" id="label-med">Medicamento</span>
+          <div class="dropdown" id="dropdown-med">
+            <button type="button" class="dropdown-btn" id="btn-med" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-med btn-med" disabled>
+              <span class="dropdown-btn-texto">Todos os medicamentos</span>
+              <svg class="dropdown-seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <ul class="dropdown-menu" id="menu-med" role="listbox" aria-labelledby="label-med"></ul>
+          </div>
+        </div>
+
+        <label class="switch-label">
+          <input type="checkbox" class="switch-input" id="check-disponivel">
+          <span class="switch-trilha" aria-hidden="true"></span>
+          <span>Só com estoque disponível</span>
+        </label>
+      </section>
+    </div>
+  </div>
+
+  <main id="conteudo-principal">
+    <div class="container">
+      <section class="resultados" id="area-resultados" aria-live="polite">
+        <p class="estado-texto">Carregando dados das farmácias...</p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="sobre-dados">
+    <div class="container footer-inner">
+      <div class="footer-notas">
+        <p>Dados fictícios criados para demonstração. Em um sistema real, as informações viriam das farmácias ou da Secretaria de Saúde.</p>
+        <p>Esta ferramenta não substitui a orientação de um profissional de saúde.</p>
+        <p>Lista de medicamentos: medicamentos para diabetes do Programa Farmácia Popular do Brasil.</p>
+      </div>
+      <!-- Substitua o href abaixo pela URL do seu repositório no GitHub -->
+      <a href="https://github.com/anabastoss/onde-tem-meu-remedio" target="_blank" rel="noopener noreferrer" class="link-github">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.82.58C20.57 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"/>
+        </svg>
+        <span>Ver no GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DIAS_SEMANA = [
+        'segunda-feira',
+        'terça-feira',
+        'quarta-feira',
+        'quinta-feira',
+        'sexta-feira',
+        'sábado',
+        'domingo'
+      ];
+
+      const ICONES = {
+        disponivel: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        estoque_baixo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>',
+        em_falta: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+        pino: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+        relogio: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        seta: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+        checkDropdown: '<svg class="dropdown-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+      };
+
+      let dadosGlobais = null;
+      let tamanhoFonteBase = 16;
+      let bairroSelecionado = '';
+      let medSelecionado = '';
+      const avisosEnviadosSessao = new Set();
+
+      const elBanner = document.getElementById('area-banner');
+      const elCheckDisp = document.getElementById('check-disponivel');
+      const elResultados = document.getElementById('area-resultados');
+      const btnFonteMenos = document.getElementById('btn-fonte-menos');
+      const btnFonteMais = document.getElementById('btn-fonte-mais');
+
+      function criarDropdown(btnId, menuId, aoMudar) {
+        const btn = document.getElementById(btnId);
+        const menu = document.getElementById(menuId);
+        const textoEl = btn.querySelector('.dropdown-btn-texto');
+        let opcoes = [];
+        let valorAtual = '';
+        let indiceFoco = -1;
+
+        function fechar() {
+          btn.setAttribute('aria-expanded', 'false');
+          menu.classList.remove('aberto');
+          indiceFoco = -1;
+          atualizarFocoVisual();
+        }
+
+        function abrir() {
+          fecharTodosDropdowns(menuId);
+          btn.setAttribute('aria-expanded', 'true');
+          menu.classList.add('aberto');
+          const idx = opcoes.findIndex(function (o) { return String(o.valor) === String(valorAtual); });
+          indiceFoco = idx >= 0 ? idx : 0;
+          atualizarFocoVisual();
+        }
+
+        function atualizarFocoVisual() {
+          const itens = menu.querySelectorAll('.dropdown-opcao');
+          itens.forEach(function (el, i) {
+            el.classList.toggle('foco', i === indiceFoco);
+          });
+        }
+
+        function selecionar(valor, notificar) {
+          valorAtual = String(valor);
+          const encontrada = opcoes.find(function (o) { return String(o.valor) === valorAtual; });
+          if (encontrada) {
+            textoEl.textContent = encontrada.rotulo;
+          }
+          const itens = menu.querySelectorAll('.dropdown-opcao');
+          itens.forEach(function (el) {
+            el.setAttribute('aria-selected', String(el.getAttribute('data-valor') === valorAtual));
+          });
+          if (notificar) aoMudar(valorAtual);
+        }
+
+        function definirOpcoes(lista, valorInicial) {
+          opcoes = lista;
+          menu.innerHTML = lista.map(function (o) {
+            return `
+              <li class="dropdown-opcao" role="option" data-valor="${escaparHtml(o.valor)}" aria-selected="false">
+                <span>${escaparHtml(o.rotulo)}</span>
+                ${ICONES.checkDropdown}
+              </li>
+            `;
+          }).join('');
+          btn.disabled = false;
+          selecionar(valorInicial != null ? valorInicial : (lista[0] ? lista[0].valor : ''), false);
+        }
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const aberto = btn.getAttribute('aria-expanded') === 'true';
+          if (aberto) fechar();
+          else abrir();
+        });
+
+        btn.addEventListener('keydown', function (e) {
+          const aberto = btn.getAttribute('aria-expanded') === 'true';
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!aberto) abrir();
+            else {
+              indiceFoco = (indiceFoco + 1) % opcoes.length;
+              atualizarFocoVisual();
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!aberto) abrir();
+            else {
+              indiceFoco = (indiceFoco - 1 + opcoes.length) % opcoes.length;
+              atualizarFocoVisual();
+            }
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            if (aberto && indiceFoco >= 0 && opcoes[indiceFoco]) {
+              e.preventDefault();
+              selecionar(opcoes[indiceFoco].valor, true);
+              fechar();
+            }
+          } else if (e.key === 'Escape' && aberto) {
+            e.preventDefault();
+            fechar();
+          }
+        });
+
+        menu.addEventListener('click', function (e) {
+          const item = e.target.closest('.dropdown-opcao');
+          if (!item) return;
+          selecionar(item.getAttribute('data-valor'), true);
+          fechar();
+          btn.focus();
+        });
+
+        return { definirOpcoes: definirOpcoes, fechar: fechar, idMenu: menuId };
+      }
+
+      const ddBairro = criarDropdown('btn-bairro', 'menu-bairro', function (val) {
+        bairroSelecionado = val;
+        renderizarResultados();
+      });
+
+      const ddMed = criarDropdown('btn-med', 'menu-med', function (val) {
+        medSelecionado = val;
+        renderizarResultados();
+      });
+
+      function fecharTodosDropdowns(excetoMenuId) {
+        [ddBairro, ddMed].forEach(function (dd) {
+          if (dd.idMenu !== excetoMenuId) dd.fechar();
+        });
+      }
+
+      document.addEventListener('click', function () {
+        fecharTodosDropdowns(null);
+      });
+
+      function atualizarBotoesFonte() {
+        document.documentElement.style.fontSize = tamanhoFonteBase + 'px';
+        btnFonteMenos.disabled = tamanhoFonteBase <= 14;
+        btnFonteMais.disabled = tamanhoFonteBase >= 22;
+      }
+
+      btnFonteMenos.addEventListener('click', function () {
+        if (tamanhoFonteBase > 14) {
+          tamanhoFonteBase -= 2;
+          atualizarBotoesFonte();
+        }
+      });
+
+      btnFonteMais.addEventListener('click', function () {
+        if (tamanhoFonteBase < 22) {
+          tamanhoFonteBase += 2;
+          atualizarBotoesFonte();
+        }
+      });
+
+      function escaparHtml(texto) {
+        const div = document.createElement('div');
+        div.textContent = texto == null ? '' : String(texto);
+        return div.innerHTML;
+      }
+
+      function formatarHoraCurta(hhmm) {
+        const [h, m] = hhmm.split(':');
+        const hora = parseInt(h, 10);
+        return m === '00' ? `${hora}h` : `${hora}h${m}`;
+      }
+
+      function formatarDataHoraAtualizacao(str) {
+        if (!str) return '';
+        const partes = str.split(' ');
+        if (partes.length < 2) return str;
+        const [ano, mes, dia] = partes[0].split('-');
+        const [hora, min] = partes[1].split(':');
+        return `${dia}/${mes}/${ano} às ${hora}h${min}`;
+      }
+
+      function formatarUltimoAviso(str) {
+        if (!str) return '';
+        const partes = str.split(' ');
+        if (partes.length < 2) return str;
+        const [ano, mes, dia] = partes[0].split('-').map(Number);
+        const [hora, min] = partes[1].split(':');
+
+        const agora = new Date();
+        const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+        const dataAviso = new Date(ano, mes - 1, dia);
+        const diffDias = Math.round((hoje - dataAviso) / 86400000);
+
+        const horaFmt = `${hora}h${min}`;
+        if (diffDias === 0) return `hoje às ${horaFmt}`;
+        if (diffDias === 1) return `ontem às ${horaFmt}`;
+        const d = String(dia).padStart(2, '0');
+        const m = String(mes).padStart(2, '0');
+        return `em ${d}/${m} às ${horaFmt}`;
+      }
+
+      function horaParaMinutos(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function calcularStatusHorario(horarios) {
+        if (!Array.isArray(horarios) || horarios.length === 0) {
+          return { aberta: false, texto: 'Horário não informado' };
+        }
+
+        const agora = new Date();
+        const diaHoje = (agora.getDay() + 6) % 7;
+        const minAgora = agora.getHours() * 60 + agora.getMinutes();
+
+        const mapa = {};
+        horarios.forEach(function (h) {
+          mapa[h.dia_semana] = h;
+        });
+
+        const hoje = mapa[diaHoje];
+        if (hoje) {
+          if (hoje.abre === '00:00' && hoje.fecha === '23:59') {
+            return { aberta: true, texto: 'Aberta 24 horas' };
+          }
+          const minAbre = horaParaMinutos(hoje.abre);
+          const minFecha = horaParaMinutos(hoje.fecha);
+          if (minAgora >= minAbre && minAgora < minFecha) {
+            return { aberta: true, texto: `Aberta agora · fecha às ${formatarHoraCurta(hoje.fecha)}` };
+          }
+          if (minAgora < minAbre) {
+            return { aberta: false, texto: `Fechada agora · abre hoje às ${formatarHoraCurta(hoje.abre)}` };
+          }
+        }
+
+        for (let i = 1; i <= 7; i++) {
+          const proxDia = (diaHoje + i) % 7;
+          const hProx = mapa[proxDia];
+          if (hProx) {
+            const quando = i === 1 ? 'amanhã' : DIAS_SEMANA[proxDia];
+            const horaAbre = (hProx.abre === '00:00' && hProx.fecha === '23:59')
+              ? '0h'
+              : formatarHoraCurta(hProx.abre);
+            return { aberta: false, texto: `Fechada agora · abre ${quando} às ${horaAbre}` };
+          }
+        }
+
+        return { aberta: false, texto: 'Fechada agora' };
+      }
+
+      const MENSAGENS_AVISO = {
+        enviado: { classe: 'banner-sucesso', icone: 'disponivel', texto: 'Aviso registrado. Obrigado! A contagem é atualizada em até 1 hora.' },
+        erro: { classe: 'banner-erro', icone: 'em_falta', texto: 'Não foi possível registrar o aviso agora. Tente de novo em alguns minutos.' }
+      };
+
+      function renderizarBannerUrl() {
+        const params = new URLSearchParams(window.location.search);
+        mostrarBanner(params.get('aviso'));
+      }
+
+      function mostrarBanner(statusAviso) {
+        const config = MENSAGENS_AVISO[statusAviso];
+        if (!config) return;
+        const classe = config.classe;
+        const icone = ICONES[config.icone];
+        const mensagem = config.texto;
+
+        elBanner.innerHTML = `
+          <div class="banner ${classe}" role="status" tabindex="-1" id="banner-notificacao">
+            <div class="banner-conteudo">
+              ${icone}
+              <span>${mensagem}</span>
+            </div>
+            <button type="button" class="banner-fechar" id="btn-fechar-banner">Fechar</button>
+          </div>
+        `;
+
+        const bannerEl = document.getElementById('banner-notificacao');
+        const btnFechar = document.getElementById('btn-fechar-banner');
+        bannerEl.focus();
+
+        btnFechar.addEventListener('click', function () {
+          elBanner.innerHTML = '';
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        });
+      }
+
+      function montarListaHorariosHtml(horarios) {
+        const mapa = {};
+        (horarios || []).forEach(function (h) {
+          mapa[h.dia_semana] = h;
+        });
+
+        let itens = '';
+        for (let d = 0; d < 7; d++) {
+          const h = mapa[d];
+          let textoHora = 'Fechada';
+          if (h) {
+            textoHora = (h.abre === '00:00' && h.fecha === '23:59')
+              ? '24 horas'
+              : `${formatarHoraCurta(h.abre)} às ${formatarHoraCurta(h.fecha)}`;
+          }
+          itens += `<li><span class="horarios-dia">${DIAS_SEMANA[d]}</span><span>${textoHora}</span></li>`;
+        }
+        return itens;
+      }
+
+      function montarItemMedicamentoHtml(farmaciaId, m, janelaDias) {
+        const icone = ICONES[m.situacao] || '';
+        const chave = `${farmaciaId}-${m.id}`;
+        const jaAvisado = avisosEnviadosSessao.has(chave);
+
+        let avisosHtml = '';
+        if (m.avisos_recentes && m.avisos_recentes > 0) {
+          const ultimo = m.ultimo_aviso ? formatarUltimoAviso(m.ultimo_aviso) : '';
+          const textoAviso = m.avisos_recentes === 1
+            ? `1 aviso de falta nos últimos ${janelaDias} dias${ultimo ? ' · ' + ultimo : ''}`
+            : `${m.avisos_recentes} avisos de falta nos últimos ${janelaDias} dias${ultimo ? ' · último: ' + ultimo : ''}`;
+          avisosHtml = `<p class="avisos-recentes">${escaparHtml(textoAviso)}</p>`;
+        }
+
+        return `
+          <div class="med-linha">
+            <div class="med-info">
+              <div class="med-nome">${escaparHtml(m.nome)}</div>
+              <span class="med-apresentacao">${escaparHtml(m.apresentacao)}</span>
+            </div>
+            <div class="med-controles">
+              <span class="situacao situacao-${escaparHtml(m.situacao)}">
+                ${icone}
+                <span>${escaparHtml(m.situacao_texto)}</span>
+              </span>
+              <button
+                type="button"
+                class="btn-faltou${jaAvisado ? ' avisado' : ''}"
+                data-farmacia-id="${escaparHtml(farmaciaId)}"
+                data-medicamento-id="${escaparHtml(m.id)}"
+                title="${jaAvisado ? 'Falta avisada' : 'Avisar que faltou'}"
+                aria-label="${jaAvisado ? 'Falta avisada para ' : 'Avisar que faltou '}${escaparHtml(m.nome)}"
+                ${jaAvisado ? 'disabled' : ''}
+              >
+                <span class="icone-morph" aria-hidden="true">
+                  <svg class="icone-x" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  <svg class="icone-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          ${avisosHtml}
+        `;
+      }
+
+      function montarResumoEstoqueHtml(meds) {
+        let disp = 0;
+        let baixo = 0;
+        let falta = 0;
+        meds.forEach(function (m) {
+          if (m.situacao === 'disponivel') disp++;
+          else if (m.situacao === 'estoque_baixo') baixo++;
+          else if (m.situacao === 'em_falta') falta++;
+        });
+
+        const partes = [];
+        if (disp > 0) {
+          partes.push(`<span class="resumo-item resumo-ok">${ICONES.disponivel} ${disp} ${disp === 1 ? 'disponível' : 'disponíveis'}</span>`);
+        }
+        if (baixo > 0) {
+          partes.push(`<span class="resumo-item resumo-baixo">${ICONES.estoque_baixo} ${baixo} estoque baixo</span>`);
+        }
+        if (falta > 0) {
+          partes.push(`<span class="resumo-item resumo-falta">${ICONES.em_falta} ${falta} em falta</span>`);
+        }
+
+        return `<div class="resumo-estoque">${partes.join('')}</div>`;
+      }
+
+      function renderizarResultados() {
+        const bairroNome = bairroSelecionado;
+        const medIdFiltro = medSelecionado ? Number(medSelecionado) : null;
+        const soDisponivel = elCheckDisp.checked;
+
+        if (!bairroNome) {
+          elResultados.innerHTML = '<p class="estado-texto">Escolha um bairro para ver as farmácias.</p>';
+          return;
+        }
+
+        const bairroObj = (dadosGlobais.bairros || []).find(function (b) {
+          return b.nome === bairroNome;
+        });
+
+        if (!bairroObj || !bairroObj.farmacias || bairroObj.farmacias.length === 0) {
+          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia encontrada para esta busca.</p>';
+          return;
+        }
+
+        const farmaciasFiltradas = bairroObj.farmacias
+          .map(function (farmacia) {
+            let meds = farmacia.medicamentos || [];
+            if (medIdFiltro) {
+              meds = meds.filter(function (m) { return m.id === medIdFiltro; });
+            }
+            if (soDisponivel) {
+              meds = meds.filter(function (m) { return m.situacao === 'disponivel'; });
+            }
+            return { farmacia: farmacia, medicamentos: meds };
+          })
+          .filter(function (item) {
+            return item.medicamentos.length > 0;
+          });
+
+        if (farmaciasFiltradas.length === 0) {
+          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia encontrada para esta busca.</p>';
+          return;
+        }
+
+        const total = farmaciasFiltradas.length;
+        const textoContagem = total === 1
+          ? `1 farmácia em ${escaparHtml(bairroNome)}`
+          : `${total} farmácias em ${escaparHtml(bairroNome)}`;
+
+        const textoMeta = dadosGlobais.atualizado_em
+          ? `Atualizado em ${escaparHtml(formatarDataHoraAtualizacao(dadosGlobais.atualizado_em))} · Dados fictícios`
+          : 'Dados fictícios para demonstração';
+
+        const janelaDias = dadosGlobais.janela_avisos_dias || 7;
+
+        const cartoesHtml = farmaciasFiltradas.map(function (entry) {
+          const f = entry.farmacia;
+          const meds = entry.medicamentos;
+          const statusHora = calcularStatusHorario(f.horarios);
+          const idListaHorarios = `horarios-farmacia-${f.id}`;
+          const idListaMeds = `meds-farmacia-${f.id}`;
+
+          let corpoMedicamentosHtml = '';
+          let botaoVerMedsHtml = '';
+
+          if (medIdFiltro && meds.length === 1) {
+            corpoMedicamentosHtml = `
+              <div class="med-destaque">
+                <p class="legenda-aviso">Não encontrou? Toque no <span class="legenda-x">×</span> vermelho para avisar.</p>
+                ${montarItemMedicamentoHtml(f.id, meds[0], janelaDias)}
+              </div>
+            `;
+          } else {
+            const listaHtml = meds.map(function (m) {
+              return `<li class="item-med">${montarItemMedicamentoHtml(f.id, m, janelaDias)}</li>`;
+            }).join('');
+
+            corpoMedicamentosHtml = `
+              ${montarResumoEstoqueHtml(meds)}
+              <div class="expansivel" id="${idListaMeds}" aria-hidden="true" inert>
+                <div class="expansivel-conteudo">
+                  <p class="legenda-aviso">Não encontrou algum remédio? Toque no <span class="legenda-x">×</span> vermelho ao lado dele para avisar.</p>
+                  <ul class="lista-meds">
+                    ${listaHtml}
+                  </ul>
+                </div>
+              </div>
+            `;
+
+            botaoVerMedsHtml = `
+              <button type="button" class="btn-toggle-meds" aria-expanded="false" aria-controls="${idListaMeds}" data-qtd="${meds.length}">
+                <span class="btn-toggle-texto">Ver medicamentos (${meds.length})</span>
+                ${ICONES.seta}
+              </button>
+            `;
+          }
+
+          return `
+            <article class="cartao">
+              <div class="cartao-topo">
+                <h2 class="farmacia-nome">${escaparHtml(f.nome)}</h2>
+                <p class="info-icone">
+                  ${ICONES.pino}
+                  <span>${escaparHtml(f.endereco)}</span>
+                </p>
+                <div class="horario-linha">
+                  <span class="horario-status ${statusHora.aberta ? 'status-aberto' : 'status-fechado'}">
+                    ${ICONES.relogio}
+                    <span>${escaparHtml(statusHora.texto)}</span>
+                  </span>
+                  <button type="button" class="btn-link btn-toggle-horarios" aria-expanded="false" aria-controls="${idListaHorarios}">Ver horários</button>
+                </div>
+                <div class="expansivel" id="${idListaHorarios}" aria-hidden="true" inert>
+                  <div class="expansivel-conteudo">
+                    <ul class="horarios-lista">
+                      ${montarListaHorariosHtml(f.horarios)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              ${corpoMedicamentosHtml}
+              ${botaoVerMedsHtml}
+            </article>
+          `;
+        }).join('');
+
+        elResultados.innerHTML = `
+          <div class="resultados-topo">
+            <p class="contagem">${textoContagem}</p>
+            <p class="meta-discreta">${textoMeta}</p>
+          </div>
+          <div class="lista-farmacias">${cartoesHtml}</div>
+        `;
+      }
+
+      elResultados.addEventListener('click', function (e) {
+        const btnHorarios = e.target.closest('.btn-toggle-horarios');
+        if (btnHorarios) {
+          const painel = document.getElementById(btnHorarios.getAttribute('aria-controls'));
+          const aberto = btnHorarios.getAttribute('aria-expanded') === 'true';
+          btnHorarios.setAttribute('aria-expanded', String(!aberto));
+          btnHorarios.textContent = aberto ? 'Ver horários' : 'Ocultar horários';
+          painel.classList.toggle('aberto', !aberto);
+          painel.setAttribute('aria-hidden', String(aberto));
+          painel.inert = aberto;
+          return;
+        }
+
+        const btnMeds = e.target.closest('.btn-toggle-meds');
+        if (btnMeds) {
+          const painel = document.getElementById(btnMeds.getAttribute('aria-controls'));
+          const aberto = btnMeds.getAttribute('aria-expanded') === 'true';
+          const qtd = btnMeds.getAttribute('data-qtd');
+          btnMeds.setAttribute('aria-expanded', String(!aberto));
+          btnMeds.querySelector('.btn-toggle-texto').textContent = aberto
+            ? `Ver medicamentos (${qtd})`
+            : 'Ocultar medicamentos';
+          painel.classList.toggle('aberto', !aberto);
+          painel.setAttribute('aria-hidden', String(aberto));
+          painel.inert = aberto;
+          return;
+        }
+
+        const btnFaltou = e.target.closest('.btn-faltou');
+        if (btnFaltou && !btnFaltou.disabled) {
+          const farmaciaId = btnFaltou.getAttribute('data-farmacia-id');
+          const medicamentoId = btnFaltou.getAttribute('data-medicamento-id');
+          const chave = `${farmaciaId}-${medicamentoId}`;
+
+          btnFaltou.disabled = true;
+          btnFaltou.classList.add('avisado');
+          btnFaltou.setAttribute('title', 'Falta avisada');
+          avisosEnviadosSessao.add(chave);
+
+          const corpo = new URLSearchParams();
+          corpo.append('farmacia_id', farmaciaId);
+          corpo.append('medicamento_id', medicamentoId);
+
+          fetch('/cgi-bin/relato.py', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: corpo.toString()
+          })
+            .then(function (resp) {
+              // O relato.py responde com um redirecionamento, que o fetch segue sozinho;
+              // se der certo, a resposta final vem com status 200.
+              if (!resp.ok) throw new Error('Erro HTTP ' + resp.status);
+              mostrarBanner('enviado');
+            })
+            .catch(function () {
+              // Desfaz o estado de "avisado" para a pessoa poder tentar de novo
+              avisosEnviadosSessao.delete(chave);
+              btnFaltou.disabled = false;
+              btnFaltou.classList.remove('avisado');
+              btnFaltou.setAttribute('title', 'Avisar que faltou');
+              mostrarBanner('erro');
+            });
+        }
+      });
+
+      function inicializarComDados(dados) {
+        dadosGlobais = dados;
+
+        const bairrosOrdenados = (dados.bairros || []).slice().sort(function (a, b) {
+          return a.nome.localeCompare(b.nome, 'pt-BR');
+        });
+
+        const opcoesBairro = [{ valor: '', rotulo: 'Selecione um bairro' }].concat(
+          bairrosOrdenados.map(function (b) { return { valor: b.nome, rotulo: b.nome }; })
+        );
+
+        const opcoesMed = [{ valor: '', rotulo: 'Todos os medicamentos' }].concat(
+          (dados.medicamentos || []).map(function (m) {
+            return { valor: String(m.id), rotulo: `${m.nome} — ${m.apresentacao}` };
+          })
+        );
+
+        bairroSelecionado = bairrosOrdenados.length > 0 ? bairrosOrdenados[0].nome : '';
+        medSelecionado = '';
+
+        ddBairro.definirOpcoes(opcoesBairro, bairroSelecionado);
+        ddMed.definirOpcoes(opcoesMed, '');
+        renderizarResultados();
+      }
+
+      function carregarDados() {
+        fetch('/dados/consulta.json', { cache: 'no-store' })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('Erro HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (dados) {
+            inicializarComDados(dados);
+          })
+          .catch(function () {
+            elResultados.innerHTML = '<p class="estado-texto">Não foi possível carregar as informações das farmácias agora. Tente de novo em alguns minutos.</p>';
+          });
+      }
+
+      elCheckDisp.addEventListener('change', renderizarResultados);
+
+      atualizarBotoesFonte();
+      renderizarBannerUrl();
+      carregarDados();
+    })();
+  </script>
+</body>
+</html>

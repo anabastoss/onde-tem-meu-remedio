@@ -1,0 +1,2575 @@
+{
+  "atualizado_em": "2026-12-17 20:55",
+  "janela_avisos_dias": 7,
+  "medicamentos": [
+    {
+      "id": 1,
+      "nome": "Cloridrato de metformina",
+      "apresentacao": "500 mg"
+    },
+    {
+      "id": 2,
+      "nome": "Cloridrato de metformina",
+      "apresentacao": "500 mg, ação prolongada"
+    },
+    {
+      "id": 3,
+      "nome": "Cloridrato de metformina",
+      "apresentacao": "850 mg"
+    },
+    {
+      "id": 4,
+      "nome": "Glibenclamida",
+      "apresentacao": "5 mg"
+    },
+    {
+      "id": 6,
+      "nome": "Insulina humana",
+      "apresentacao": "100 UI/ml"
+    },
+    {
+      "id": 5,
+      "nome": "Insulina humana regular",
+      "apresentacao": "100 UI/ml"
+    }
+  ],
+  "bairros": [
+    {
+      "nome": "Boa Vista Alta",
+      "farmacias": [
+        {
+          "id": 22,
+          "nome": "Cuidar Mais Boa Vista",
+          "endereco": "Rua do Mirante Alto, 501",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 6,
+              "dia": "domingo",
+              "abre": "00:00",
+              "fecha": "23:59"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-15 19:04"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-17 20:58"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 19:14"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-16 10:18"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-16 10:00"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "nome": "Drogaria Boa Vista",
+          "endereco": "Avenida Boa Vista, 1010",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 13:49"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 11,
+              "ultimo_aviso": "2026-12-17 19:13"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 14:38"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 09:32"
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "nome": "Farmácia Panorama",
+          "endereco": "Rua Panorâmica, 72",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-11 14:35"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-16 13:58"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 20:37"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-17 14:19"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Centro",
+      "farmacias": [
+        {
+          "id": 3,
+          "nome": "Bem Viver Centro",
+          "endereco": "Praça da Matriz, 12",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 17:12"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-17 17:42"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 3,
+              "ultimo_aviso": "2026-12-17 20:29"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 09:03"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 11:34"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-13 14:51"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nome": "Drogaria Santa Clara",
+          "endereco": "Avenida Aurora, 802",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 15,
+              "ultimo_aviso": "2026-12-17 12:23"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-17 19:41"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 17:05"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 13:42"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-12 18:38"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 16,
+              "ultimo_aviso": "2026-12-17 20:32"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "nome": "Farmácia Aurora",
+          "endereco": "Rua do Comércio, 145",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 17:21"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-16 12:29"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 15:09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Cidade Nova",
+      "farmacias": [
+        {
+          "id": 24,
+          "nome": "Farmácia Cidade Nova",
+          "endereco": "Avenida Brasil Central, 3300",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-11 20:50"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 18:48"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-17 14:12"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-12 16:33"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "nome": "Ponto da Saúde Cidade Nova",
+          "endereco": "Rua dos Pioneiros, 140",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 14,
+              "ultimo_aviso": "2026-12-17 20:58"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-13 14:30"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 1,
+              "ultimo_aviso": "2026-12-17 19:19"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Jardim das Palmeiras",
+      "farmacias": [
+        {
+          "id": 5,
+          "nome": "Saúde em Dia",
+          "endereco": "Alameda dos Coqueiros, 58",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 13:26"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-17 16:50"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-17 10:16"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 17:40"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-17 20:22"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-16 16:07"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nome": "Vida Plena",
+          "endereco": "Rua das Palmeiras, 230",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "00:00",
+              "fecha": "23:59"
+            },
+            {
+              "dia_semana": 6,
+              "dia": "domingo",
+              "abre": "00:00",
+              "fecha": "23:59"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 20:12"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 19:42"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-15 18:37"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-13 13:42"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 17:27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Morro Azul",
+      "farmacias": [
+        {
+          "id": 10,
+          "nome": "Boa Dose",
+          "endereco": "Rua do Mirante, 34",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-15 08:30"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-15 16:50"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-12 14:38"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-12 11:08"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-13 20:00"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-17 19:47"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nome": "Ponto da Saúde",
+          "endereco": "Estrada do Morro Azul, 950",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-16 15:08"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-13 19:26"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-17 15:09"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 3,
+              "ultimo_aviso": "2026-12-17 16:55"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Novo Horizonte",
+      "farmacias": [
+        {
+          "id": 18,
+          "nome": "Drogaria Sol Nascente",
+          "endereco": "Rua Sol Nascente, 310",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 09:35"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 16:14"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-14 15:47"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "nome": "Farmácia Horizonte",
+          "endereco": "Avenida dos Trabalhadores, 2250",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-16 19:21"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-16 17:14"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 18:01"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 20:07"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "nome": "Vida Plena Novo Horizonte",
+          "endereco": "Rua Aurora Boreal, 47",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 11,
+              "ultimo_aviso": "2026-12-17 16:09"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-15 20:06"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 16,
+              "ultimo_aviso": "2026-12-16 16:30"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-16 13:03"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 16:56"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Parque das Águas",
+      "farmacias": [
+        {
+          "id": 11,
+          "nome": "Bem-Estar",
+          "endereco": "Avenida das Nascentes, 1500",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-11 11:28"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 19:21"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-12 19:35"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 14:49"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-15 15:08"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "nome": "Cuidado Certo",
+          "endereco": "Rua Cachoeira Grande, 66",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-11 20:06"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 9,
+              "ultimo_aviso": "2026-12-17 19:27"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-13 16:53"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 20:53"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 14:17"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 18:21"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "nome": "Farmavila",
+          "endereco": "Rua dos Lagos, 211",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-12 19:05"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-16 19:06"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-13 14:35"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-15 14:25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Recanto Verde",
+      "farmacias": [
+        {
+          "id": 20,
+          "nome": "Bem Viver Recanto Verde",
+          "endereco": "Rua das Orquídeas, 88",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 13,
+              "ultimo_aviso": "2026-12-17 10:52"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 22,
+              "ultimo_aviso": "2026-12-16 20:46"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-14 11:10"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 1,
+              "ultimo_aviso": "2026-12-17 17:01"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 20:00"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "nome": "Farmácia Recanto",
+          "endereco": "Rua dos Ipês, 125",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 1,
+              "ultimo_aviso": "2026-12-17 14:06"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-15 12:51"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-17 20:53"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-17 17:25"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 17:05"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-15 09:40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "São Bento do Vale",
+      "farmacias": [
+        {
+          "id": 14,
+          "nome": "Farmácia Nova Vida",
+          "endereco": "Rua São Bento, 390",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-12 11:31"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-16 18:25"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 4,
+              "ultimo_aviso": "2026-12-12 18:28"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 14:55"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "nome": "Viver Bem",
+          "endereco": "Rua do Vale, 18",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 19:38"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-16 19:04"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-17 16:52"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 19:13"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 13:26"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 16,
+              "ultimo_aviso": "2026-12-15 19:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nome": "Vila Esperança",
+      "farmacias": [
+        {
+          "id": 7,
+          "nome": "Cuidar Mais",
+          "endereco": "Travessa São José, 77",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-17 15:43"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 9,
+              "ultimo_aviso": "2026-12-17 11:46"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 18,
+              "ultimo_aviso": "2026-12-16 18:56"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 3,
+              "ultimo_aviso": "2026-12-17 14:38"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 6,
+              "ultimo_aviso": "2026-12-14 19:10"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 7,
+              "ultimo_aviso": "2026-12-17 20:25"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nome": "Drogaria Esperança",
+          "endereco": "Rua da Esperança, 410",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 10,
+              "ultimo_aviso": "2026-12-14 19:15"
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 8,
+              "ultimo_aviso": "2026-12-16 11:17"
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "em_falta",
+              "situacao_texto": "Em falta",
+              "avisos_recentes": 5,
+              "ultimo_aviso": "2026-12-17 10:18"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-17 13:27"
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-12 13:12"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-14 13:14"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nome": "Farmácia do Bairro",
+          "endereco": "Rua Nova Aliança, 1203",
+          "horarios": [
+            {
+              "dia_semana": 0,
+              "dia": "segunda",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 1,
+              "dia": "terça",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 2,
+              "dia": "quarta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 3,
+              "dia": "quinta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 4,
+              "dia": "sexta",
+              "abre": "08:00",
+              "fecha": "20:00"
+            },
+            {
+              "dia_semana": 5,
+              "dia": "sábado",
+              "abre": "08:00",
+              "fecha": "13:00"
+            }
+          ],
+          "medicamentos": [
+            {
+              "id": 1,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 2,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "500 mg, ação prolongada",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 3,
+              "nome": "Cloridrato de metformina",
+              "apresentacao": "850 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 2,
+              "ultimo_aviso": "2026-12-12 18:43"
+            },
+            {
+              "id": 4,
+              "nome": "Glibenclamida",
+              "apresentacao": "5 mg",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            },
+            {
+              "id": 6,
+              "nome": "Insulina humana",
+              "apresentacao": "100 UI/ml",
+              "situacao": "disponivel",
+              "situacao_texto": "Disponível",
+              "avisos_recentes": 12,
+              "ultimo_aviso": "2026-12-16 19:56"
+            },
+            {
+              "id": 5,
+              "nome": "Insulina humana regular",
+              "apresentacao": "100 UI/ml",
+              "situacao": "estoque_baixo",
+              "situacao_texto": "Estoque baixo",
+              "avisos_recentes": 0,
+              "ultimo_aviso": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
