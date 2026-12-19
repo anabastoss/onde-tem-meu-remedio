@@ -68,7 +68,7 @@ flowchart TB
 
 ## Escolha do tema
 
-A diabetes é definida pela Sociedade Brasileira de Diabetes como "uma doença crônica na qual o corpo não produz insulina ou não consegue empregar adequadamente a insulina que produz" [https://diabetes.org.br/]. Pessoas de todas as idades e gêneros podem desenvolver a doença, e o Ministério da Saúde alerta que o surgimento da mesma é multifatorial, com maior risco para hábitos alimentares inadequados, sedentarismo, tendências hereditárias, entre outros.
+A diabetes é definida pela [Sociedade Brasileira de Diabetes](https://diabetes.org.br/) como "uma doença crônica na qual o corpo não produz insulina ou não consegue empregar adequadamente a insulina que produz". Pessoas de todas as idades e gêneros podem desenvolver a doença, e o Ministério da Saúde alerta que o surgimento da mesma é multifatorial, com maior risco para hábitos alimentares inadequados, sedentarismo, tendências hereditárias, entre outros.
 
 Com base nas diretrizes usadas no Brasil, estes são alguns dos diagnósticos mais comuns no espectro da diabetes:
 
@@ -81,7 +81,7 @@ Com base nas diretrizes usadas no Brasil, estes são alguns dos diagnósticos ma
 
 Fonte: Ministério da Saúde, página "Diabetes" (gov.br), consultada em 16/12/2026.
 
-Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidade ao tratamento da doença, e uma deles é a frequente indisponibilidade de medicamentos pelo SUS, como cita a Agência Câmara em publicação oficial no portal da Câmara dos Deputados [https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/]. 
+Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidade ao tratamento da doença, e uma deles é a frequente indisponibilidade de medicamentos pelo SUS, como cita a [Agência Câmara](https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/) em publicação oficial no portal da Câmara dos Deputados. 
 
 Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS em uma farmácia credenciada ao Programa Farmácia Popular ou em uma Unidade Básica de Saúde (UBS).
 
@@ -124,8 +124,6 @@ A ideia de incluir as UBS e os insumos veio de uma pessoa com diabetes que testo
 - **Aumentar ou diminuir o texto** com os botões A- e A+.
 - **Tradução para Libras:** com o VLibras, ferramenta do governo federal, a pessoa clica no botão flutuante e depois em qualquer texto da página para vê-lo traduzido por um avatar em Língua Brasileira de Sinais.
 - **Informação atualizada:** o estoque simulado muda todo dia, e a página é atualizada de hora em hora.
-
-## Projetos semelhantes
 
 ## Dados utilizados
 
@@ -197,8 +195,7 @@ O botão de aviso só funciona no servidor, onde o `relato.py` roda como CGI.
   0 * * * *   /usr/bin/python3 ~/scripts/gerar_json.py >> ~/logs/gerar_json.log 2>&1
   ```
 
-**Lições aprendidas no caminho:**
+**Ações que evitam que o projeto quebre:**
 - **Os arquivos `.py` precisam ter final de linha LF**, e não CRLF (o padrão do Windows). Com CRLF, o servidor não reconhece a primeira linha do script e o CGI responde com erro 500 (`bad interpreter`). O `.gitattributes` do projeto garante o LF.
 - **Não edite os arquivos `.py` no editor do cPanel**, porque ele volta a colocar o CRLF.
-- **Num script CGI, qualquer `print` fora do lugar quebra a resposta**, inclusive um `print` esquecido num módulo importado.
 - **Para acessar o banco da HostGator do seu computador**, libere o seu IP em "Remote Database Access" no cPanel e use o IP compartilhado do servidor como `host`. Quando o seu IP muda, é preciso liberar o novo.
