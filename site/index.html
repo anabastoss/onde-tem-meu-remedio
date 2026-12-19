@@ -1147,7 +1147,7 @@
       <div class="footer-notas">
         <p>Dados fictícios criados para demonstração. Em um sistema real, as informações viriam das farmácias ou da Secretaria de Saúde.</p>
         <p>Esta ferramenta não substitui a orientação de um profissional de saúde.</p>
-        <p>Lista de medicamentos: medicamentos para diabetes do Programa Farmácia Popular do Brasil. Insumos: materiais para aplicar insulina e medir a glicemia, garantidos pelo SUS pela Lei nº 11.347/2006.</p>
+        <p>Lista de medicamentos: medicamentos para diabetes do Programa Farmácia Popular do Brasil. Insumos: materiais para aplicar insulina e medir a glicemia, garantidos pelo SUS pela Lei nº 11.347/2006 e distribuídos nas UBS.</p>
       </div>
       <!-- Substitua o href abaixo pela URL do seu repositório no GitHub -->
       <a href="https://github.com/anabastoss/onde-tem-meu-remedio" target="_blank" rel="noopener noreferrer" class="link-github">
@@ -1594,6 +1594,16 @@
             return item.medicamentos.length > 0;
           });
 
+        // Quem escolhe um insumo num bairro sem UBS recebe uma explicação, e não só "nada encontrado"
+        const itemEscolhido = medIdFiltro
+          ? (dadosGlobais.medicamentos || []).find(function (m) { return m.id === medIdFiltro; })
+          : null;
+        const bairroTemUbs = bairroObj.farmacias.some(function (f) { return f.tipo === 'ubs'; });
+        if (itemEscolhido && itemEscolhido.categoria === 'insumo' && !bairroTemUbs) {
+          elResultados.innerHTML = '<p class="estado-texto">Os insumos são distribuídos nas UBS, e este bairro não tem uma UBS. Escolha um bairro vizinho para ver onde encontrar.</p>';
+          return;
+        }
+
         if (farmaciasFiltradas.length === 0) {
           elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia ou UBS encontrada para esta busca.</p>';
           return;
@@ -1773,7 +1783,7 @@
 
         // Itens separados em dois grupos no menu: medicamentos e insumos
         const opcoesMed = [{ valor: '', rotulo: 'Todos os itens' }];
-        [['medicamento', 'Medicamentos'], ['insumo', 'Insumos']].forEach(function (par) {
+        [['medicamento', 'Medicamentos'], ['insumo', 'Insumos · só nas UBS']].forEach(function (par) {
           const itens = (dados.medicamentos || []).filter(function (m) {
             return (m.categoria || 'medicamento') === par[0];
           });
