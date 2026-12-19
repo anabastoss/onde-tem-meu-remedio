@@ -109,7 +109,7 @@ Além dos medicamentos, a [Lei nº 11.347/2006](https://www.planalto.gov.br/cciv
 | Tiras de glicemia capilar | para glicosímetro |
 | Lancetas | para furar o dedo |
 
-A ideia de incluir as UBS e os insumos veio de uma pessoa com diabetes que testou a primeira versão da página.
+A ideia de incluir os insumos veio de uma pessoa com diabetes que testou a primeira versão da página.
 
 
 ## Funcionalidades
