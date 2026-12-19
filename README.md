@@ -1,5 +1,9 @@
 # onde-tem-meu-remedio
-"Onde têm meu remédio" é uma página em que a pessoa com diabetes escolhe o bairro, vê em quais farmácias cada medicamento está disponível hoje e pode relatar quando não encontra.
+"Onde tem o meu remédio?" é uma página em que a pessoa com diabetes escolhe o bairro, vê em quais farmácias cada medicamento está disponível hoje e pode avisar quando não encontra.
+
+**Acesse a página:** https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br
+
+> Todos os dados deste projeto são fictícios: a cidade, os bairros, as farmácias, o estoque e os avisos. Este projeto não substitui a orientação de um profissional de saúde.
 
 ## Ferramentas e arquitetura
 
@@ -15,19 +19,23 @@ onde-tem-meu-remedio/
 ├── .gitignore
 ├── .gitattributes
 ├── cgi-bin/
-│   └── relato.py              
+│   └── relato.py              recebe e grava os avisos de falta
 ├── config/
-│   └── banco.ini.exemplo      
+│   └── banco.ini.exemplo      modelo do arquivo de conexão (o real não vai para o GitHub)
 ├── scripts/
-│   ├── conexao.py             
-│   ├── gerar_dados.py         
-│   ├── simular_dia.py         
-│   └── gerar_json.py         
+│   ├── conexao.py             abre a conexão com o MySQL
+│   ├── gerar_dados.py         cria a cidade fictícia e 30 dias de histórico
+│   ├── simular_dia.py         simula o estoque e os avisos de um dia
+│   └── gerar_json.py          lê o banco e escreve o consulta.json
 ├── site/
+│   ├── index.html             página de consulta
+│   ├── img/
+│   │   ├── logo.png
+│   │   └── fundo.jpg
 │   └── dados/
-│       └── consulta.json      
+│       └── consulta.json      dados lidos pela página
 └── sql/
-    └── criar_tabelas.sql 
+    └── criar_tabelas.sql      cria as tabelas do banco
 ```
 
 **O diagrama abaixo mostra a arquitetura do projeto:**
@@ -43,7 +51,7 @@ flowchart TB
         json["gerar_json.py<br/><i>Cron, de hora em hora</i>"]
         relato["cgi-bin/relato.py<br/><i>a cada aviso enviado</i>"]
         arquivo["public_html/dados/consulta.json"]
-        pagina["Página de consulta<br/><i>em construção</i>"]
+        pagina["Página de consulta<br/><i>public_html/index.html</i>"]
 
         gerar -- "cria a cidade fictícia<br/>e 30 dias de histórico" --> db
         simular -- "sorteia o estoque<br/>e os avisos do dia" --> db
@@ -75,11 +83,11 @@ Fonte: Ministério da Saúde, página "Diabetes" (gov.br), consultada em 16/12/2
 
 Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidade ao tratamento da doença, e uma deles é a frequente indisponibilidade de medicamentos pelo SUS, como cita a Agência Câmara em publicação oficial no portal da Câmara dos Deputados [https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/]. 
 
-Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS, seja em uma UBS ou em uma farmácia credenciada ao Programa Farmácia Popular.
+Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS em uma farmácia credenciada ao Programa Farmácia Popular.
 
-Ou seja, o projeto não busca resolver a origem do problema logístico e admnistrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, ao invés de o paciente realizar diversos telefonemas ou se deslocar até várias unidades, ele pode verificar a tendência do estoque na unidade através de uma única aplicação.
+Ou seja, o projeto não busca resolver a origem do problema logístico e admnistrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, ao invés de o paciente realizar diversos telefonemas ou se deslocar até várias farmácias, ele pode verificar a situação do estoque em cada farmácia através de uma única aplicação.
 
-O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na unidade visitada, o paciente pode registrar uma reclamação (chamamos no projeto de "relato") sobre a falta, indicando o medicamento e a unidade.
+O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na farmácia visitada, o paciente pode enviar um aviso de falta, indicando o medicamento e a farmácia. No banco de dados, esses avisos ficam guardados na tabela `relatos`.
 
 A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Popular do Brasil - PFPB e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
 
@@ -96,15 +104,86 @@ A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Po
 ## Funcionalidades
 
 - **Consultar por bairro:** a pessoa escolhe o bairro e vê as farmácias da região.
+- **Filtrar por medicamento:** para ver só o remédio que procura.
 - **Ver a situação de cada medicamento:** disponível, estoque baixo ou em falta.
-- **Saber o horário de funcionamento** de cada farmácia.
-- **Ver avisos de outros usuários:** quantas pessoas relataram falta de um remédio naquela farmácia nos últimos 7 dias, e quando foi o último aviso.
+- **Esconder o que está em falta:** a opção "Só com estoque disponível" mostra apenas as farmácias que têm o remédio (inclusive as com estoque baixo, que ainda têm para vender).
+- **Saber se a farmácia está aberta agora** e consultar o horário de funcionamento da semana.
+- **Ver avisos de outros usuários:** quantas pessoas avisaram que faltou um remédio naquela farmácia nos últimos 7 dias, e quando foi o último aviso.
 - **Avisar quando não encontrar um remédio:** sem cadastro e sem nenhum dado pessoal.
-- **Informação sempre atualizada:** o estoque muda todo dia, e a página é atualizada de hora em hora.
+- **Aumentar ou diminuir o texto** com os botões A- e A+.
+- **Informação atualizada:** o estoque simulado muda todo dia, e a página é atualizada de hora em hora.
 
 ## Projetos semelhantes
 
 ## Dados utilizados
 
+Todos os dados são fictícios e foram criados para este projeto. Eles se dividem em dois grupos:
+
+**Dados cadastrais (escritos à mão, no `gerar_dados.py`):**
+- **Cidade:** Santa Aurora, uma cidade inventada.
+- **Bairros:** 10 bairros (Centro, Jardim das Palmeiras, Vila Esperança, Morro Azul, Parque das Águas, São Bento do Vale, Novo Horizonte, Recanto Verde, Boa Vista Alta e Cidade Nova).
+- **Farmácias:** 25 farmácias com nomes e endereços fictícios, de 2 a 3 por bairro.
+- **Horários:** de segunda a sábado, com algumas farmácias abertas 24 horas.
+- **Medicamentos:** os 6 da tabela acima, da lista do Programa Farmácia Popular consultada em 16/12/2026.
+
+**Dados de movimento (simulados por sorteio):**
+- **Estoque:** todo dia, às 6h, cada medicamento de cada farmácia recebe uma nova quantidade. Existe uma pequena chance de ele faltar naquele dia (definida pela constante `CHANCE_FALTA`).
+- **Situação:** a quantidade vira um dos três estados mostrados na página: em falta (zero), estoque baixo (menos de 10 unidades) ou disponível.
+- **Avisos simulados:** quando um medicamento falta, alguns avisos fictícios são criados naquele dia, em horários sorteados.
+- **Histórico:** ao rodar o `gerar_dados.py`, são simulados os últimos 30 dias, para a página já começar com avisos recentes.
+
+Os avisos enviados pela página ficam marcados como `formulario`, e os sorteados como `simulado`, na coluna `origem` da tabela `relatos`. Assim, os dois nunca se misturam.
+
 ## Decisões e limitações
 
+- **Dados fictícios, sem análise.** Como os dados são sorteados e não existe informação externa que dê contexto a eles, o projeto não faz rankings, gráficos ou comparações entre bairros. Qualquer conclusão tirada desses números seria falsa. Tudo que está no `consulta.json` serve diretamente à pessoa que consulta a página.
+- **Foco na disponibilidade de medicamentos.** A ideia inicial incluía outros assuntos, como especialistas e planos de saúde, mas o escopo foi reduzido para resolver bem um problema só: saber se o remédio está na farmácia antes de sair de casa.
+- **A página não acessa o banco diretamente.** O `gerar_json.py` lê o banco de hora em hora e escreve um arquivo estático, o `consulta.json`, que é o que a página lê. Isso deixa o site mais leve e seguro, porque o banco nunca fica exposto. O custo é um atraso de até 1 hora entre uma mudança no banco e o que aparece na página.
+- **O aviso não pede nenhum dado pessoal.** O formulário só envia os números da farmácia e do medicamento, escolhidos em listas fechadas, sem campo de texto livre. O `relato.py` confere se a combinação existe antes de gravar, e as consultas ao banco são parametrizadas.
+- **Os avisos não são verificados.** Qualquer pessoa pode enviar um aviso, e não há proteção contra envios repetidos. Num sistema real, seria preciso algum controle para evitar abusos.
+- **Os números são absolutos.** A página mostra quantos avisos chegaram, e não uma taxa ou porcentagem.
+- **O botão de aviso só lembra o que foi enviado enquanto a página está aberta.** Ao recarregar, ele volta ao estado inicial.
+- **O estoque não vem de uma fonte real.** Num sistema de verdade, essa informação viria das próprias farmácias ou da Secretaria de Saúde.
+
+## Como rodar
+
+**Requisitos:** Python 3.9 ou mais recente, um banco MySQL e a biblioteca `pymysql`.
+
+**No seu computador:**
+
+1. Clone o repositório.
+2. Crie um banco MySQL e rode o `sql/criar_tabelas.sql` nele.
+3. Copie `config/banco.ini.exemplo` para `config/banco.ini` e preencha com os dados do seu banco. Esse arquivo está no `.gitignore` e nunca deve ir para o GitHub.
+4. Instale a biblioteca de conexão:
+   ```
+   pip install pymysql
+   ```
+5. Crie os dados fictícios e gere o arquivo da página:
+   ```
+   python scripts/gerar_dados.py
+   python scripts/gerar_json.py
+   ```
+6. Abra a página com um servidor local (abrindo o `index.html` com dois cliques, o navegador bloqueia a leitura do JSON):
+   ```
+   cd site
+   python -m http.server
+   ```
+   E acesse http://localhost:8000.
+
+O botão de aviso só funciona no servidor, onde o `relato.py` roda como CGI.
+
+**Na HostGator (hospedagem compartilhada):**
+
+- Os scripts ficam em `~/scripts`, e o arquivo de configuração em `~/config/banco.ini`. No servidor, o `host` do banco é `localhost`.
+- O conteúdo da pasta `site/` vai para a `public_html`, e o `relato.py` vai para `public_html/cgi-bin`, com permissão 755.
+- Dois Cron Jobs mantêm os dados vivos:
+  ```
+  0 6 * * *   /usr/bin/python3 ~/scripts/simular_dia.py >> ~/logs/simular_dia.log 2>&1
+  0 * * * *   /usr/bin/python3 ~/scripts/gerar_json.py >> ~/logs/gerar_json.log 2>&1
+  ```
+
+**Lições aprendidas no caminho:**
+- **Os arquivos `.py` precisam ter final de linha LF**, e não CRLF (o padrão do Windows). Com CRLF, o servidor não reconhece a primeira linha do script e o CGI responde com erro 500 (`bad interpreter`). O `.gitattributes` do projeto garante o LF.
+- **Não edite os arquivos `.py` no editor do cPanel**, porque ele volta a colocar o CRLF.
+- **Num script CGI, qualquer `print` fora do lugar quebra a resposta**, inclusive um `print` esquecido num módulo importado.
+- **Para acessar o banco da HostGator do seu computador**, libere o seu IP em "Remote Database Access" no cPanel e use o IP compartilhado do servidor como `host`. Quando o seu IP muda, é preciso liberar o novo.
