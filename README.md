@@ -1,14 +1,14 @@
 # onde-tem-meu-remedio
-"Onde tem o meu remédio?" é uma página em que a pessoa com diabetes escolhe o bairro, vê em quais farmácias cada medicamento está disponível hoje e pode avisar quando não encontra.
+"Onde tem o meu remédio?" é uma página em que a pessoa com diabetes escolhe o bairro, vê em quais farmácias e UBS cada medicamento ou insumo está disponível hoje e pode avisar quando não encontra.
 
 **Acesse a página:** https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br
 
-> Todos os dados deste projeto são fictícios: a cidade, os bairros, as farmácias, o estoque e os avisos. Este projeto não substitui a orientação de um profissional de saúde.
+> Todos os dados deste projeto são fictícios: a cidade, os bairros, as farmácias, as UBS, o estoque e os avisos. Este projeto não substitui a orientação de um profissional de saúde.
 
 ## Ferramentas e arquitetura
 
 **Ferramentas utilizadas no projeto:**
-- Python 3.9 · MySQL · Cron · CGI · HTML/CSS/JavaScript · HostGator · GitHub
+- Python 3.9 · MySQL · Cron · CGI · HTML/CSS/JavaScript · VLibras · HostGator · GitHub
 
 **Organização do projeto:**
 
@@ -83,11 +83,11 @@ Fonte: Ministério da Saúde, página "Diabetes" (gov.br), consultada em 16/12/2
 
 Os pacientes com diabetes enfrentam diversas dificuldades para darem continuidade ao tratamento da doença, e uma deles é a frequente indisponibilidade de medicamentos pelo SUS, como cita a Agência Câmara em publicação oficial no portal da Câmara dos Deputados [https://www.camara.leg.br/noticias/1000465-seminario-aponta-dificuldades-para-o-tratamento-do-diabetes/]. 
 
-Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS em uma farmácia credenciada ao Programa Farmácia Popular.
+Este projeto sugere uma ferramenta de consulta pública para o paciente diabético, em especial, em que ele poderá escolher um bairro e ver a disponibilidade de um medicamento fornecido pelo SUS em uma farmácia credenciada ao Programa Farmácia Popular ou em uma Unidade Básica de Saúde (UBS).
 
 Ou seja, o projeto não busca resolver a origem do problema logístico e admnistrativo do fornecimento de medicamentos, mas o cotidiano do paciente com diabetes. Assim, ao invés de o paciente realizar diversos telefonemas ou se deslocar até várias farmácias, ele pode verificar a situação do estoque em cada farmácia através de uma única aplicação.
 
-O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na farmácia visitada, o paciente pode enviar um aviso de falta, indicando o medicamento e a farmácia. No banco de dados, esses avisos ficam guardados na tabela `relatos`.
+O desenvolvimento do projeto reconhece que nem sempre um sistema atualizaria o estoque disponível em tempo real. Por isso, para os casos do medicamento estar esgotado na farmácia visitada, o paciente pode enviar um aviso de falta, indicando o medicamento e a farmácia. No banco de dados, esses avisos ficam guardados na tabela relatos. Na página, os avisos dos últimos 7 dias ficam visíveis para outros pacientes, que podem saber quais farmácias apresentaram falta antes de sair de casa. Num sistema real, esses avisos também poderiam ajudar quem gerencia o fornecimento a perceber onde os medicamentos estão faltando e reabastecer mais rápido.
 
 A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Popular do Brasil - PFPB e à Relação Nacional de Medicamentos Essenciais (Rename) vigente desde 2024:
 
@@ -100,17 +100,29 @@ A lista de medicamentos usada foi obtida após consulta ao Programa Farmácia Po
 | Insulina humana regular | 100 UI/ml |
 | Insulina humana | 100 UI/ml |
 
+Além dos medicamentos, a [Lei nº 11.347/2006](https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11347.htm) garante às pessoas com diabetes, pelo SUS, os materiais para aplicar insulina e medir a glicemia capilar (para receber, a pessoa precisa estar inscrita em um programa de educação para diabéticos). Por isso, o projeto também inclui os insumos mais comuns, disponíveis nas UBS:
+
+| Insumo | Apresentação |
+|---|---|
+| Seringa com agulha acoplada | para insulina |
+| Agulha para caneta de insulina | uso único |
+| Tiras de glicemia capilar | para glicosímetro |
+| Lancetas | para furar o dedo |
+
+A ideia de incluir as UBS e os insumos veio de uma pessoa com diabetes que testou a primeira versão da página.
+
 
 ## Funcionalidades
 
-- **Consultar por bairro:** a pessoa escolhe o bairro e vê as farmácias da região.
-- **Filtrar por medicamento:** para ver só o remédio que procura.
+- **Consultar por bairro:** a pessoa escolhe o bairro e vê as farmácias do Programa Farmácia Popular e as UBS da região, cada uma com uma etiqueta indicando o tipo.
+- **Filtrar por medicamento ou insumo:** o menu separa os itens em dois grupos. Ao escolher um insumo, aparecem só as UBS, que são onde ele é distribuído.
 - **Ver a situação de cada medicamento:** disponível, estoque baixo ou em falta.
 - **Esconder o que está em falta:** a opção "Só com estoque disponível" mostra apenas as farmácias que têm o remédio (inclusive as com estoque baixo, que ainda têm para vender).
 - **Saber se a farmácia está aberta agora** e consultar o horário de funcionamento da semana.
 - **Ver avisos de outros usuários:** quantas pessoas avisaram que faltou um remédio naquela farmácia nos últimos 7 dias, e quando foi o último aviso.
 - **Avisar quando não encontrar um remédio:** sem cadastro e sem nenhum dado pessoal.
 - **Aumentar ou diminuir o texto** com os botões A- e A+.
+- **Tradução para Libras:** com o VLibras, ferramenta do governo federal, a pessoa clica no botão flutuante e depois em qualquer texto da página para vê-lo traduzido por um avatar em Língua Brasileira de Sinais.
 - **Informação atualizada:** o estoque simulado muda todo dia, e a página é atualizada de hora em hora.
 
 ## Projetos semelhantes
@@ -123,21 +135,24 @@ Todos os dados são fictícios e foram criados para este projeto. Eles se divide
 - **Cidade:** Santa Aurora, uma cidade inventada.
 - **Bairros:** 10 bairros (Centro, Jardim das Palmeiras, Vila Esperança, Morro Azul, Parque das Águas, São Bento do Vale, Novo Horizonte, Recanto Verde, Boa Vista Alta e Cidade Nova).
 - **Farmácias:** 25 farmácias com nomes e endereços fictícios, de 2 a 3 por bairro.
-- **Horários:** de segunda a sábado, com algumas farmácias abertas 24 horas.
-- **Medicamentos:** os 6 da tabela acima, da lista do Programa Farmácia Popular consultada em 16/12/2026.
+- **UBS:** 8 UBS, uma em cada bairro, com exceção de Jardim das Palmeiras e Boa Vista Alta, atendidos pelas UBS vizinhas.
+- **Horários:** farmácias de segunda a sábado, com algumas abertas 24 horas; UBS de segunda a sexta, das 7h às 17h.
+- **Medicamentos e insumos:** os 6 medicamentos e os 4 insumos das tabelas acima. Farmácias têm só os medicamentos; UBS têm medicamentos e insumos.
 
 **Dados de movimento (simulados por sorteio):**
-- **Estoque:** todo dia, às 6h, cada medicamento de cada farmácia recebe uma nova quantidade. Existe uma pequena chance de ele faltar naquele dia (definida pela constante `CHANCE_FALTA`).
+- **Estoque:** todo dia, às 6h, cada item de cada farmácia ou UBS recebe uma nova quantidade. Existe uma pequena chance de ele faltar naquele dia (definida pela constante `CHANCE_FALTA`).
 - **Situação:** a quantidade vira um dos três estados mostrados na página: em falta (zero), estoque baixo (menos de 10 unidades) ou disponível.
 - **Avisos simulados:** quando um medicamento falta, alguns avisos fictícios são criados naquele dia, em horários sorteados.
 - **Histórico:** ao rodar o `gerar_dados.py`, são simulados os últimos 30 dias, para a página já começar com avisos recentes.
+
+No banco, farmácias e UBS ficam na mesma tabela (`farmacias`), diferenciadas pela coluna `tipo`; medicamentos e insumos também (`medicamentos`), diferenciados pela coluna `categoria`. Assim, estoque, horários e avisos funcionam igual para todos.
 
 Os avisos enviados pela página ficam marcados como `formulario`, e os sorteados como `simulado`, na coluna `origem` da tabela `relatos`. Assim, os dois nunca se misturam.
 
 ## Decisões e limitações
 
 - **Dados fictícios, sem análise.** Como os dados são sorteados e não existe informação externa que dê contexto a eles, o projeto não faz rankings, gráficos ou comparações entre bairros. Qualquer conclusão tirada desses números seria falsa. Tudo que está no `consulta.json` serve diretamente à pessoa que consulta a página.
-- **Foco na disponibilidade de medicamentos.** A ideia inicial incluía outros assuntos, como especialistas e planos de saúde, mas o escopo foi reduzido para resolver bem um problema só: saber se o remédio está na farmácia antes de sair de casa.
+- **Foco na disponibilidade de medicamentos e insumos.** A ideia inicial incluía outros assuntos, como especialistas e planos de saúde, mas o escopo foi reduzido para resolver bem um problema só: saber se o que a pessoa precisa está disponível antes de sair de casa.
 - **A página não acessa o banco diretamente.** O `gerar_json.py` lê o banco de hora em hora e escreve um arquivo estático, o `consulta.json`, que é o que a página lê. Isso deixa o site mais leve e seguro, porque o banco nunca fica exposto. O custo é um atraso de até 1 hora entre uma mudança no banco e o que aparece na página.
 - **O aviso não pede nenhum dado pessoal.** O formulário só envia os números da farmácia e do medicamento, escolhidos em listas fechadas, sem campo de texto livre. O `relato.py` confere se a combinação existe antes de gravar, e as consultas ao banco são parametrizadas.
 - **Os avisos não são verificados.** Qualquer pessoa pode enviar um aviso, e não há proteção contra envios repetidos. Num sistema real, seria preciso algum controle para evitar abusos.
