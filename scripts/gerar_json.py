@@ -1,20 +1,21 @@
 """
-Lê o banco e gera o arquivo JSON que a página de consulta usa.
+lê o banco e gera o arquivo json que a página de consulta usa.
 
-A página serve a uma pessoa com diabetes que quer saber, antes de sair de
-casa, se uma farmácia do seu bairro tem o medicamento de que ela precisa.
+a página serve a uma pessoa com diabetes que quer saber, antes de sair de
+casa, se uma farmácia ou ubs do seu bairro tem o medicamento ou insumo de
+que ela precisa.
 
-Gera um único arquivo, consulta.json, organizado do jeito que a pessoa
-procura: bairro -> farmácia -> medicamento. Para cada medicamento, informa:
+gera um único arquivo, consulta.json, organizado do jeito que a pessoa
+procura: bairro -> farmácia ou ubs -> medicamento ou insumo. para cada item, informa:
 - a situação do estoque (disponível, estoque baixo ou em falta);
 - quantos avisos de falta outros usuários deixaram nos últimos dias,
   e quando foi o mais recente.
 
-O mesmo arquivo alimenta o formulário de aviso: os ids das farmácias e dos
+o mesmo arquivo alimenta o formulário de aviso: os ids das farmácias e dos
 medicamentos já estão nele.
 
-Só lê o banco: não altera nada, por isso não tem commit.
-Roda de hora em hora, pelo Cron, no servidor.
+só lê o banco: não altera nada, por isso não tem commit.
+roda de hora em hora, pelo cron, no servidor.
 """
 
 import configparser
@@ -25,10 +26,11 @@ from datetime import datetime
 from conexao import CAMINHO_CONFIG, PASTA_PROJETO, obter_conexao
 
 
-LIMITE_ESTOQUE_BAIXO = 10
-JANELA_AVISOS_DIAS = 7
+LIMITE_ESTOQUE_BAIXO = 10   # de 1 até este valor (sem incluí-lo): "estoque baixo"
+JANELA_AVISOS_DIAS = 7      # avisos de falta considerados "recentes"
 NOMES_DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 
+# Código (para a página decidir cor e ícone) e texto (para a pessoa ler)
 SITUACOES = {
     "em_falta": "Em falta",
     "estoque_baixo": "Estoque baixo",
@@ -36,9 +38,13 @@ SITUACOES = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Regras e formatação
+# ---------------------------------------------------------------------------
+
 def situacao(quantidade):
     """
-    transforma a quantidade em estoque no código da situação
+    transforma a quantidade em estoque no código da situação.
     """
     if quantidade == 0:
         return "em_falta"
@@ -47,17 +53,19 @@ def situacao(quantidade):
     return "disponivel"
 
 
-
 def formatar_hora(valor):
     """
-    converte o horário que vem do banco em texto 'HH:MM'
-    o pymysql devolve colunas TIME como timedelta (duração desde 00:00)
+    converte o horário que vem do banco em texto 'HH:MM'.
+    o pymysql devolve colunas TIME como timedelta (duração desde 00:00).
     """
     total_minutos = int(valor.total_seconds()) // 60
     horas, minutos = divmod(total_minutos, 60)
     return f"{horas:02d}:{minutos:02d}"
 
 
+# ---------------------------------------------------------------------------
+# Leitura do banco
+# ---------------------------------------------------------------------------
 
 def buscar_horarios(cursor):
     """
@@ -78,11 +86,10 @@ def buscar_horarios(cursor):
     return horarios
 
 
-
 def buscar_avisos_recentes(cursor):
-    """Devolve: (id da farmácia, id do medicamento) -> (quantidade, mais recente).
-
-    Considera só os avisos dos últimos JANELA_AVISOS_DIAS dias.
+    """
+    devolve: (id da farmácia, id do medicamento) -> (quantidade, mais recente).
+    considera só os avisos dos últimos JANELA_AVISOS_DIAS dias.
     """
     cursor.execute(
         "SELECT farmacia_id, medicamento_id, COUNT(*), MAX(criado_em) "
@@ -97,33 +104,35 @@ def buscar_avisos_recentes(cursor):
     }
 
 
-
 def montar_consulta(cursor):
     """
-    monta os dados da página: bairro -> farmácia -> medicamento
+    monta os dados da página: bairro -> unidade (farmácia ou ubs) -> item (medicamento ou insumo).
     """
     horarios = buscar_horarios(cursor)
     avisos = buscar_avisos_recentes(cursor)
 
     cursor.execute(
-        "SELECT b.nome, f.id, f.nome, f.endereco, "
-        "       m.id, m.nome, m.apresentacao, e.quantidade "
+        "SELECT b.nome, f.id, f.nome, f.endereco, f.tipo, "
+        "       m.id, m.nome, m.apresentacao, m.categoria, e.quantidade "
         "FROM estoque e "
         "JOIN farmacias f ON f.id = e.farmacia_id "
         "JOIN bairros b ON b.id = f.bairro_id "
         "JOIN medicamentos m ON m.id = e.medicamento_id "
-        "ORDER BY b.nome, f.nome, m.nome, m.apresentacao"
+        # ENUM ordena pela ordem da definição: farmácias antes das UBS, medicamentos antes dos insumos
+        "ORDER BY b.nome, f.tipo, f.nome, m.categoria, m.nome, m.apresentacao"
     )
 
+    # bairro -> (id da farmácia -> dados da farmácia)
     bairros = {}
-    for (nome_bairro, farmacia_id, nome_farmacia, endereco,
-         medicamento_id, nome_medicamento, apresentacao, quantidade) in cursor.fetchall():
+    for (nome_bairro, farmacia_id, nome_farmacia, endereco, tipo,
+         medicamento_id, nome_medicamento, apresentacao, categoria, quantidade) in cursor.fetchall():
 
         farmacias = bairros.setdefault(nome_bairro, {})
         farmacia = farmacias.setdefault(farmacia_id, {
             "id": farmacia_id,
             "nome": nome_farmacia,
             "endereco": endereco,
+            "tipo": tipo,
             "horarios": horarios.get(farmacia_id, []),
             "medicamentos": [],
         })
@@ -135,17 +144,18 @@ def montar_consulta(cursor):
             "id": medicamento_id,
             "nome": nome_medicamento,
             "apresentacao": apresentacao,
+            "categoria": categoria,
             "situacao": codigo,
             "situacao_texto": SITUACOES[codigo],
             "avisos_recentes": n_avisos,
             "ultimo_aviso": ultimo_aviso.strftime("%Y-%m-%d %H:%M") if ultimo_aviso else None,
         })
 
-
-    cursor.execute("SELECT id, nome, apresentacao FROM medicamentos ORDER BY nome, apresentacao")
+    # Medicamentos e insumos, para a pessoa escolher o seu (sem repetir)
+    cursor.execute("SELECT id, nome, apresentacao, categoria FROM medicamentos ORDER BY categoria, nome, apresentacao")
     medicamentos = [
-        {"id": id_medicamento, "nome": nome, "apresentacao": apresentacao}
-        for id_medicamento, nome, apresentacao in cursor.fetchall()
+        {"id": id_medicamento, "nome": nome, "apresentacao": apresentacao, "categoria": categoria}
+        for id_medicamento, nome, apresentacao, categoria in cursor.fetchall()
     ]
 
     return {
@@ -158,11 +168,14 @@ def montar_consulta(cursor):
     }
 
 
+# ---------------------------------------------------------------------------
+# Saída
+# ---------------------------------------------------------------------------
 
 def ler_pasta_saida():
     """
-    lê do banco.ini a pasta onde o JSON deve ser gravado
-    aceita caminho absoluto ou relativo à pasta do projeto
+    lê do banco.ini a pasta onde o json deve ser gravado.
+    aceita caminho absoluto ou relativo à pasta do projeto.
     """
     config = configparser.ConfigParser()
     config.read(CAMINHO_CONFIG, encoding="utf-8")
@@ -178,11 +191,9 @@ def ler_pasta_saida():
     return pasta
 
 
-
 def salvar_json(dados, nome_arquivo, pasta):
     """
-    grava os dados em JSON, com a data e a hora da atualização.
-
+    grava os dados em json, com a data e a hora da atualização.
     grava primeiro num arquivo temporário e só depois troca pelo definitivo,
     para a página nunca ler um arquivo pela metade.
     """
@@ -196,7 +207,6 @@ def salvar_json(dados, nome_arquivo, pasta):
         json.dump(dados, arquivo, ensure_ascii=False, indent=2, default=str)
 
     os.replace(caminho_temporario, caminho)
-
 
 
 if __name__ == "__main__":
