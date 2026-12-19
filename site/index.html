@@ -258,7 +258,7 @@
     .filtros {
       padding: 24px 0 32px;
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 16px;
       align-items: end;
     }
@@ -268,6 +268,7 @@
       flex-direction: column;
       gap: 6px;
       position: relative;
+      min-width: 0; /* permite que o campo encolha e o texto ganhe os três pontinhos */
     }
 
     .campo-label {
@@ -316,6 +317,8 @@
     }
 
     .dropdown-btn-texto {
+      flex: 1;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1697,5 +1700,8 @@
       carregarDados();
     })();
   </script>
+  <!-- VLibras: tradutor de Português para Libras do governo federal (vlibras.gov.br).
+       Mostra um botão flutuante; a pessoa clica nele e depois no texto que quer traduzir. -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 </body>
 </html>
