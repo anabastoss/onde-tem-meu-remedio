@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Onde tem o meu remédio?</title>
-  <meta name="description" content="Consulte a disponibilidade de medicamentos para diabetes nas farmácias do seu bairro antes de sair de casa. Projeto de demonstração com dados fictícios.">
+  <meta name="description" content="Consulte a disponibilidade de medicamentos e insumos para diabetes nas farmácias e UBS do seu bairro antes de sair de casa. Projeto de demonstração com dados fictícios.">
 
   <!-- Ícone da aba do navegador -->
   <link rel="icon" type="image/png" href="img/logo.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Onde tem o meu remédio?">
-  <meta property="og:description" content="Consulte a disponibilidade de medicamentos para diabetes nas farmácias do seu bairro antes de sair de casa. Projeto de demonstração com dados fictícios.">
+  <meta property="og:description" content="Consulte a disponibilidade de medicamentos e insumos para diabetes nas farmácias e UBS do seu bairro antes de sair de casa. Projeto de demonstração com dados fictícios.">
   <meta property="og:url" content="https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br/">
   <meta property="og:image" content="https://anaflaviabastos1797091799930.1250090.meusitehostgator.com.br/img/logo.png">
   <meta name="twitter:card" content="summary">
@@ -552,6 +552,33 @@
       gap: 6px;
     }
 
+    /* Etiqueta do tipo de local: Farmácia Popular ou UBS */
+    .etiqueta-unidade {
+      align-self: flex-start;
+      padding: 3px 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      background-color: var(--brand-hover-bg);
+      border-radius: 999px;
+    }
+
+    .etiqueta-ubs {
+      color: var(--ok-text);
+      background-color: var(--ok-bg);
+    }
+
+    /* Título de grupo dentro do menu (Medicamentos / Insumos) */
+    .dropdown-grupo {
+      padding: 10px 16px 4px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: default;
+    }
+
     .farmacia-nome {
       margin: 0;
       font-size: 1.25rem;
@@ -683,10 +710,35 @@
     .resumo-falta { color: var(--out-text); }
 
     /* Orientação do × vermelho visível no topo da lista */
+    /* Orientação de como avisar a falta (no cartão) */
     .legenda-aviso {
-      margin: 0 0 8px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      background-color: var(--brand-hover-bg);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 6px;
+    }
+
+    /* Orientação de como avisar a falta (na introdução) */
+    .como-avisar {
+      margin: 16px 0 0;
+      max-width: 640px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: var(--brand-hover-bg);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 8px;
+    }
+
+    .como-avisar strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--brand-dark);
     }
 
     .legenda-x {
@@ -997,7 +1049,11 @@
           <img src="img/logo.png" alt="" class="logo-projeto" width="52" height="52">
           <h1>Onde tem o meu remédio?</h1>
         </div>
-        <p class="subtitulo">Consulte a disponibilidade de medicamentos para diabetes nas farmácias do seu bairro antes de sair de casa.</p>
+        <p class="subtitulo">Consulte a disponibilidade de medicamentos e insumos para diabetes nas farmácias e UBS do seu bairro antes de sair de casa.</p>
+        <p class="como-avisar">
+          <strong>Foi à farmácia ou à UBS e não encontrou o que precisava?</strong>
+          Avise por aqui: no cartão do local, abra "Ver lista" e toque no <span class="legenda-x">×</span> vermelho ao lado do item. Não precisa de cadastro, e o seu aviso fica visível para outras pessoas por 7 dias.
+        </p>
       </div>
     </header>
 
@@ -1017,10 +1073,10 @@
         </div>
 
         <div class="campo">
-          <span class="campo-label" id="label-med">Medicamento</span>
+          <span class="campo-label" id="label-med">Medicamento ou insumo</span>
           <div class="dropdown" id="dropdown-med">
             <button type="button" class="dropdown-btn" id="btn-med" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="label-med btn-med" disabled>
-              <span class="dropdown-btn-texto">Todos os medicamentos</span>
+              <span class="dropdown-btn-texto">Todos os itens</span>
               <svg class="dropdown-seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <ul class="dropdown-menu" id="menu-med" role="listbox" aria-labelledby="label-med"></ul>
@@ -1049,7 +1105,7 @@
       <div class="footer-notas">
         <p>Dados fictícios criados para demonstração. Em um sistema real, as informações viriam das farmácias ou da Secretaria de Saúde.</p>
         <p>Esta ferramenta não substitui a orientação de um profissional de saúde.</p>
-        <p>Lista de medicamentos: medicamentos para diabetes do Programa Farmácia Popular do Brasil.</p>
+        <p>Lista de medicamentos: medicamentos para diabetes do Programa Farmácia Popular do Brasil. Insumos: materiais para aplicar insulina e medir a glicemia, garantidos pelo SUS pela Lei nº 11.347/2006.</p>
       </div>
       <!-- Substitua o href abaixo pela URL do seu repositório no GitHub -->
       <a href="https://github.com/anabastoss/onde-tem-meu-remedio" target="_blank" rel="noopener noreferrer" class="link-github">
@@ -1140,8 +1196,12 @@
         }
 
         function definirOpcoes(lista, valorInicial) {
-          opcoes = lista;
+          // Títulos de grupo aparecem no menu, mas não são opções que dá para escolher
+          opcoes = lista.filter(function (o) { return !o.grupo; });
           menu.innerHTML = lista.map(function (o) {
+            if (o.grupo) {
+              return `<li class="dropdown-grupo" role="presentation">${escaparHtml(o.grupo)}</li>`;
+            }
             return `
               <li class="dropdown-opcao" role="option" data-valor="${escaparHtml(o.valor)}" aria-selected="false">
                 <span>${escaparHtml(o.rotulo)}</span>
@@ -1150,7 +1210,7 @@
             `;
           }).join('');
           btn.disabled = false;
-          selecionar(valorInicial != null ? valorInicial : (lista[0] ? lista[0].valor : ''), false);
+          selecionar(valorInicial != null ? valorInicial : (opcoes[0] ? opcoes[0].valor : ''), false);
         }
 
         btn.addEventListener('click', function (e) {
@@ -1463,7 +1523,7 @@
         const soDisponivel = elCheckDisp.checked;
 
         if (!bairroNome) {
-          elResultados.innerHTML = '<p class="estado-texto">Escolha um bairro para ver as farmácias.</p>';
+          elResultados.innerHTML = '<p class="estado-texto">Escolha um bairro para ver as farmácias e UBS.</p>';
           return;
         }
 
@@ -1472,7 +1532,7 @@
         });
 
         if (!bairroObj || !bairroObj.farmacias || bairroObj.farmacias.length === 0) {
-          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia encontrada para esta busca.</p>';
+          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia ou UBS encontrada para esta busca.</p>';
           return;
         }
 
@@ -1493,14 +1553,17 @@
           });
 
         if (farmaciasFiltradas.length === 0) {
-          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia encontrada para esta busca.</p>';
+          elResultados.innerHTML = '<p class="estado-texto">Nenhuma farmácia ou UBS encontrada para esta busca.</p>';
           return;
         }
 
         const total = farmaciasFiltradas.length;
-        const textoContagem = total === 1
-          ? `1 farmácia em ${escaparHtml(bairroNome)}`
-          : `${total} farmácias em ${escaparHtml(bairroNome)}`;
+        const nFarm = farmaciasFiltradas.filter(function (item) { return item.farmacia.tipo !== 'ubs'; }).length;
+        const nUbs = total - nFarm;
+        const partes = [];
+        if (nFarm > 0) partes.push(nFarm === 1 ? '1 farmácia' : `${nFarm} farmácias`);
+        if (nUbs > 0) partes.push(`${nUbs} UBS`);
+        const textoContagem = `${partes.join(' e ')} em ${escaparHtml(bairroNome)}`;
 
         const textoMeta = dadosGlobais.atualizado_em
           ? `Atualizado em ${escaparHtml(formatarDataHoraAtualizacao(dadosGlobais.atualizado_em))} · Dados fictícios`
@@ -1532,9 +1595,9 @@
 
             corpoMedicamentosHtml = `
               ${montarResumoEstoqueHtml(meds)}
+              <p class="legenda-aviso">Não encontrou algum item aqui? Abra a lista e toque no <span class="legenda-x">×</span> vermelho ao lado dele para avisar.</p>
               <div class="expansivel" id="${idListaMeds}" aria-hidden="true" inert>
                 <div class="expansivel-conteudo">
-                  <p class="legenda-aviso">Não encontrou algum remédio? Toque no <span class="legenda-x">×</span> vermelho ao lado dele para avisar.</p>
                   <ul class="lista-meds">
                     ${listaHtml}
                   </ul>
@@ -1544,7 +1607,7 @@
 
             botaoVerMedsHtml = `
               <button type="button" class="btn-toggle-meds" aria-expanded="false" aria-controls="${idListaMeds}" data-qtd="${meds.length}">
-                <span class="btn-toggle-texto">Ver medicamentos (${meds.length})</span>
+                <span class="btn-toggle-texto">Ver lista (${meds.length})</span>
                 ${ICONES.seta}
               </button>
             `;
@@ -1553,6 +1616,7 @@
           return `
             <article class="cartao">
               <div class="cartao-topo">
+                <span class="etiqueta-unidade ${f.tipo === 'ubs' ? 'etiqueta-ubs' : ''}">${f.tipo === 'ubs' ? 'UBS · Unidade Básica de Saúde' : 'Farmácia Popular'}</span>
                 <h2 class="farmacia-nome">${escaparHtml(f.nome)}</h2>
                 <p class="info-icone">
                   ${ICONES.pino}
@@ -1609,8 +1673,8 @@
           const qtd = btnMeds.getAttribute('data-qtd');
           btnMeds.setAttribute('aria-expanded', String(!aberto));
           btnMeds.querySelector('.btn-toggle-texto').textContent = aberto
-            ? `Ver medicamentos (${qtd})`
-            : 'Ocultar medicamentos';
+            ? `Ver lista (${qtd})`
+            : 'Ocultar lista';
           painel.classList.toggle('aberto', !aberto);
           painel.setAttribute('aria-hidden', String(aberto));
           painel.inert = aberto;
@@ -1665,11 +1729,18 @@
           bairrosOrdenados.map(function (b) { return { valor: b.nome, rotulo: b.nome }; })
         );
 
-        const opcoesMed = [{ valor: '', rotulo: 'Todos os medicamentos' }].concat(
-          (dados.medicamentos || []).map(function (m) {
-            return { valor: String(m.id), rotulo: `${m.nome} — ${m.apresentacao}` };
-          })
-        );
+        // Itens separados em dois grupos no menu: medicamentos e insumos
+        const opcoesMed = [{ valor: '', rotulo: 'Todos os itens' }];
+        [['medicamento', 'Medicamentos'], ['insumo', 'Insumos']].forEach(function (par) {
+          const itens = (dados.medicamentos || []).filter(function (m) {
+            return (m.categoria || 'medicamento') === par[0];
+          });
+          if (itens.length === 0) return;
+          opcoesMed.push({ grupo: par[1] });
+          itens.forEach(function (m) {
+            opcoesMed.push({ valor: String(m.id), rotulo: `${m.nome} — ${m.apresentacao}` });
+          });
+        });
 
         bairroSelecionado = bairrosOrdenados.length > 0 ? bairrosOrdenados[0].nome : '';
         medSelecionado = '';
