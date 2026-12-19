@@ -733,6 +733,7 @@
 
     /* Orientação de como avisar a falta (na introdução): um degrau abaixo do subtítulo */
     .como-avisar {
+      text-wrap: pretty;
       margin: 16px 0 0;
       max-width: 640px;
       padding: 12px 16px;
@@ -1016,11 +1017,16 @@
         margin-bottom: 8px;
       }
 
+      /* No computador, o texto se estende até a altura em que terminam os filtros,
+         sem passar do comprimento de linha confortável para leitura */
       .subtitulo {
+        max-width: 880px;
         font-size: 1.125rem;
+        text-wrap: pretty; /* evita uma palavra sozinha na última linha */
       }
 
       .como-avisar {
+        max-width: 880px;
         margin-top: 20px;
         padding: 14px 18px;
         font-size: 0.9375rem;
