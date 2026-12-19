@@ -11,8 +11,8 @@ FARMACIAS_24H = ["Vida Plena", "Cuidar Mais Boa Vista"]
 ESTOQUE_MIN = 0
 ESTOQUE_MAX = 50
 
-CHANCE_FALTA = 0.15
-RELATOS_POR_FALTA = (1, 3)
+CHANCE_FALTA = 0.02
+RELATOS_POR_FALTA = (1, 2)
 DIAS_HISTORICO = 30
 
 
@@ -305,13 +305,13 @@ if __name__ == "__main__":
     with obter_conexao() as conexao:
         random.seed(SEED)
         with conexao.cursor() as cursor:
-            limpar_tabelas(cursor)
-            #mapa_bairros = inserir_bairros(cursor) 
-            #mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
-            #mapa_medicamentos = inserir_medicamentos(cursor)
-            #inserir_horarios(cursor, mapa_farmacias)
-            #inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
-            #gerar_historico(cursor)
+            #limpar_tabelas(cursor)
+            mapa_bairros = inserir_bairros(cursor) 
+            mapa_farmacias = inserir_farmacias(cursor, mapa_bairros)
+            mapa_medicamentos = inserir_medicamentos(cursor)
+            inserir_horarios(cursor, mapa_farmacias)
+            inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
+            gerar_historico(cursor)
             conexao.commit()
             
             #print(mapa_bairros, mapa_farmacias, mapa_medicamentos)
