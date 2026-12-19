@@ -6,6 +6,7 @@ SEED = 0
 
 HORARIO_SEMANA = ("08:00:00", "20:00:00")
 HORARIO_SABADO = ("08:00:00", "13:00:00")
+HORARIO_UBS = ("07:00:00", "17:00:00")  # UBS: só dias úteis
 FARMACIAS_24H = ["Vida Plena", "Cuidar Mais Boa Vista"]
 
 ESTOQUE_MIN = 0
@@ -72,6 +73,22 @@ FARMACIAS = [
 
 
 
+# UBS em 8 dos 10 bairros (Jardim das Palmeiras e Boa Vista Alta são atendidos pelas UBS vizinhas)
+UBS = [
+    {"nome": "UBS Centro", "bairro": "Centro", "endereco": "Rua Barão de Santa Aurora, 300"},
+    {"nome": "UBS Vila Esperança", "bairro": "Vila Esperança", "endereco": "Rua da Esperança, 55"},
+    {"nome": "UBS Morro Azul", "bairro": "Morro Azul", "endereco": "Estrada do Morro Azul, 120"},
+    {"nome": "UBS Parque das Águas", "bairro": "Parque das Águas", "endereco": "Rua das Fontes, 410"},
+    {"nome": "UBS São Bento do Vale", "bairro": "São Bento do Vale", "endereco": "Rua São Bento, 15"},
+    {"nome": "UBS Novo Horizonte", "bairro": "Novo Horizonte", "endereco": "Avenida dos Trabalhadores, 980"},
+    {"nome": "UBS Recanto Verde", "bairro": "Recanto Verde", "endereco": "Rua dos Jacarandás, 230"},
+    {"nome": "UBS Cidade Nova", "bairro": "Cidade Nova", "endereco": "Rua dos Pioneiros, 600"},
+]
+
+NOMES_UBS = {ubs["nome"] for ubs in UBS}
+
+
+
 MEDICAMENTOS = [
     {"nome": "Cloridrato de metformina", "apresentacao": "500 mg"},
     {"nome": "Cloridrato de metformina", "apresentacao": "500 mg, ação prolongada"},
@@ -79,6 +96,15 @@ MEDICAMENTOS = [
     {"nome": "Glibenclamida", "apresentacao": "5 mg"},
     {"nome": "Insulina humana regular", "apresentacao": "100 UI/ml"},
     {"nome": "Insulina humana", "apresentacao": "100 UI/ml"}
+]
+
+
+
+INSUMOS = [
+    {"nome": "Seringa com agulha acoplada", "apresentacao": "para insulina"},
+    {"nome": "Agulha para caneta de insulina", "apresentacao": "uso único"},
+    {"nome": "Tiras de glicemia capilar", "apresentacao": "para glicosímetro"},
+    {"nome": "Lancetas", "apresentacao": "para furar o dedo"},
 ]
 
 
@@ -112,7 +138,9 @@ def inserir_farmacias(cursor, mapa_bairros):
 
     farmacias = []
 
-    for ficha in FARMACIAS:
+    unidades = [dict(ficha, tipo="farmacia") for ficha in FARMACIAS] + [dict(ficha, tipo="ubs") for ficha in UBS]
+
+    for ficha in unidades:
         if ficha["bairro"] not in mapa_bairros:
             raise ValueError(f"a farmácia {ficha['nome']} está no bairro {ficha['bairro']}, que não existe na lista de bairros.")
         else:
@@ -121,12 +149,13 @@ def inserir_farmacias(cursor, mapa_bairros):
             insercao_farmacias = {
                 "nome": ficha["nome"],
                 "id_bairro": id_bairro,
-                "endereco": ficha["endereco"]
+                "endereco": ficha["endereco"],
+                "tipo": ficha["tipo"]
             }
 
             farmacias.append(insercao_farmacias)
 
-    sql_insert = "INSERT INTO farmacias (nome, bairro_id, endereco) VALUES (%(nome)s, %(id_bairro)s, %(endereco)s)"
+    sql_insert = "INSERT INTO farmacias (nome, bairro_id, endereco, tipo) VALUES (%(nome)s, %(id_bairro)s, %(endereco)s, %(tipo)s)"
     cursor.executemany(sql_insert, farmacias)
 
     sql_select = "SELECT id, nome FROM farmacias"
@@ -148,8 +177,10 @@ def inserir_medicamentos(cursor):
     recebe cursor e retorna mapa_medicamentos (nome: id), além de popular a tabela medicamentos no banco
     """
 
-    sql_insert = "INSERT INTO medicamentos (nome, apresentacao) VALUES (%(nome)s, %(apresentacao)s)"
-    cursor.executemany(sql_insert, MEDICAMENTOS)
+    itens = [dict(item, categoria="medicamento") for item in MEDICAMENTOS] + [dict(item, categoria="insumo") for item in INSUMOS]
+
+    sql_insert = "INSERT INTO medicamentos (nome, apresentacao, categoria) VALUES (%(nome)s, %(apresentacao)s, %(categoria)s)"
+    cursor.executemany(sql_insert, itens)
 
     sql_select = "SELECT id, nome, apresentacao FROM medicamentos"
     cursor.execute(sql_select)
@@ -174,7 +205,12 @@ def inserir_horarios(cursor, mapa_farmacias):
 
     for nome, farmacia_id in mapa_farmacias.items():
         for dia in range(7):
-            if nome in FARMACIAS_24H:
+            if nome in NOMES_UBS:
+                if dia <= 4:
+                    abre, fecha = HORARIO_UBS
+                else:
+                    continue
+            elif nome in FARMACIAS_24H:
                 abre, fecha = "00:00:00", "23:59:59"
             elif dia <= 4:
                 abre, fecha = HORARIO_SEMANA
@@ -204,8 +240,16 @@ def inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos):
 
     estoque = []
 
+    ids_ubs = {farmacia_id for nome, farmacia_id in mapa_farmacias.items() if nome in NOMES_UBS}
+    ids_insumos = {medicamento_id for (nome, apresentacao), medicamento_id in mapa_medicamentos.items()
+                   if {"nome": nome, "apresentacao": apresentacao} in INSUMOS}
+
     for farmacia_id in mapa_farmacias.values():
         for medicamento_id in mapa_medicamentos.values():
+            # insumos só existem nas UBS
+            if medicamento_id in ids_insumos and farmacia_id not in ids_ubs:
+                continue
+
             quantidade = random.randint(ESTOQUE_MIN, ESTOQUE_MAX)
 
             qtd_medicamentos_farmacias = {
@@ -313,5 +357,3 @@ if __name__ == "__main__":
             inserir_estoque(cursor, mapa_farmacias, mapa_medicamentos)
             gerar_historico(cursor)
             conexao.commit()
-            
-            #print(mapa_bairros, mapa_farmacias, mapa_medicamentos)
