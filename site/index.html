@@ -175,13 +175,13 @@
     .titulo-grupo {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin: 0 0 8px;
+      gap: 12px;
+      margin: 0 0 12px;
     }
 
     .logo-projeto {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
       object-fit: contain;
       mix-blend-mode: multiply;
@@ -189,8 +189,8 @@
 
     h1 {
       margin: 0;
-      font-size: 1.75rem;
-      line-height: 1.25;
+      font-size: 1.625rem;
+      line-height: 1.2;
       font-weight: 500;
       color: var(--brand-dark);
       letter-spacing: -0.015em;
@@ -199,9 +199,15 @@
     .subtitulo {
       margin: 0;
       max-width: 640px;
-      font-size: 1.0625rem;
-      line-height: 1.5;
+      font-size: 1rem;
+      line-height: 1.55;
       color: var(--text-muted);
+    }
+
+    /* Negrito discreto: um pouco mais escuro e mais pesado, sem gritar */
+    .subtitulo strong {
+      font-weight: 600;
+      color: var(--text-main);
     }
 
     /* Banners de confirmação / erro */
@@ -570,12 +576,16 @@
 
     /* Título de grupo dentro do menu (Medicamentos / Insumos) */
     .dropdown-grupo {
-      padding: 10px 16px 4px;
-      font-size: 0.8125rem;
+      margin: 6px -6px 2px; /* ocupa a largura toda do menu, como uma faixa */
+      padding: 8px 22px;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--brand-dark);
+      background-color: #E6ECF5;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
       cursor: default;
     }
 
@@ -712,33 +722,39 @@
     /* Orientação do × vermelho visível no topo da lista */
     /* Orientação de como avisar a falta (no cartão) */
     .legenda-aviso {
-      margin: 12px 0 4px;
+      margin: 4px 0 14px;
       padding: 10px 14px;
       font-size: 0.9375rem;
       line-height: 1.45;
       color: var(--text-main);
       background-color: var(--brand-hover-bg);
-      border-left: 4px solid var(--brand-primary);
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
-    /* Orientação de como avisar a falta (na introdução) */
+    /* Orientação de como avisar a falta (na introdução): um degrau abaixo do subtítulo */
     .como-avisar {
       margin: 16px 0 0;
       max-width: 640px;
-      padding: 14px 18px;
-      font-size: 1rem;
+      padding: 12px 16px;
+      font-size: 0.875rem;
       line-height: 1.5;
-      color: var(--text-main);
+      color: var(--text-muted);
       background-color: var(--brand-hover-bg);
-      border-left: 4px solid var(--brand-primary);
-      border-radius: 8px;
+      border-radius: 10px;
     }
 
     .como-avisar strong {
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      font-size: 0.9375rem;
+      font-weight: 600;
       color: var(--brand-dark);
+    }
+
+    /* "botão vermelho" escrito por extenso, em vermelho escuro */
+    .termo-botao {
+      font-weight: 600;
+      color: var(--out-text);
     }
 
     .legenda-x {
@@ -992,6 +1008,26 @@
 
       h1 {
         font-size: 2.125rem;
+        line-height: 1.25;
+      }
+
+      .titulo-grupo {
+        gap: 14px;
+        margin-bottom: 8px;
+      }
+
+      .subtitulo {
+        font-size: 1.125rem;
+      }
+
+      .como-avisar {
+        margin-top: 20px;
+        padding: 14px 18px;
+        font-size: 0.9375rem;
+      }
+
+      .como-avisar strong {
+        font-size: 1rem;
       }
 
       .filtros {
@@ -1049,10 +1085,10 @@
           <img src="img/logo.png" alt="" class="logo-projeto" width="52" height="52">
           <h1>Onde tem o meu remédio?</h1>
         </div>
-        <p class="subtitulo">Consulte a disponibilidade de medicamentos e insumos para diabetes nas farmácias e UBS do seu bairro antes de sair de casa.</p>
+        <p class="subtitulo">Consulte a disponibilidade de medicamentos e insumos para diabetes no seu bairro antes de sair de casa: nas <strong>UBS</strong> e nas farmácias credenciadas ao <strong>Programa Farmácia Popular do Brasil</strong>, do Governo Federal.</p>
         <p class="como-avisar">
           <strong>Foi à farmácia ou à UBS e não encontrou o que precisava?</strong>
-          Avise por aqui: no cartão do local, abra "Ver lista" e toque no <span class="legenda-x">×</span> vermelho ao lado do item. Não precisa de cadastro, e o seu aviso fica visível para outras pessoas por 7 dias.
+          Avise por aqui: no cartão do local, abra "Ver lista" e toque no <span class="termo-botao">botão vermelho</span> ao lado do item. Não precisa de cadastro, e o seu aviso fica visível para outras pessoas por 7 dias.
         </p>
       </div>
     </header>
@@ -1584,7 +1620,7 @@
           if (medIdFiltro && meds.length === 1) {
             corpoMedicamentosHtml = `
               <div class="med-destaque">
-                <p class="legenda-aviso">Não encontrou? Toque no <span class="legenda-x">×</span> vermelho para avisar.</p>
+                <p class="legenda-aviso">Não encontrou? Toque no <span class="termo-botao">botão vermelho</span> para avisar.</p>
                 ${montarItemMedicamentoHtml(f.id, meds[0], janelaDias)}
               </div>
             `;
@@ -1595,7 +1631,7 @@
 
             corpoMedicamentosHtml = `
               ${montarResumoEstoqueHtml(meds)}
-              <p class="legenda-aviso">Não encontrou algum item aqui? Abra a lista e toque no <span class="legenda-x">×</span> vermelho ao lado dele para avisar.</p>
+              <p class="legenda-aviso">Não encontrou algum item aqui? Abra a lista e toque no <span class="termo-botao">botão vermelho</span> ao lado dele para avisar.</p>
               <div class="expansivel" id="${idListaMeds}" aria-hidden="true" inert>
                 <div class="expansivel-conteudo">
                   <ul class="lista-meds">
