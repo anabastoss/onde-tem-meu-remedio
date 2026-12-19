@@ -1465,7 +1465,8 @@
               meds = meds.filter(function (m) { return m.id === medIdFiltro; });
             }
             if (soDisponivel) {
-              meds = meds.filter(function (m) { return m.situacao === 'disponivel'; });
+              // Estoque baixo ainda tem remédio para comprar, então só esconde o que está em falta
+              meds = meds.filter(function (m) { return m.situacao !== 'em_falta'; });
             }
             return { farmacia: farmacia, medicamentos: meds };
           })
