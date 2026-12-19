@@ -574,6 +574,19 @@
       background-color: var(--ok-bg);
     }
 
+    /* Nota "tem UBS" ao lado do nome do bairro, no menu */
+    .dropdown-nota {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ok-text);
+      background-color: var(--ok-bg);
+      border-radius: 999px;
+      vertical-align: 1px;
+    }
+
     /* Título de grupo dentro do menu (Medicamentos / Insumos) */
     .dropdown-grupo {
       margin: 6px -6px 2px; /* ocupa a largura toda do menu, como uma faixa */
@@ -668,6 +681,20 @@
     .expansivel.aberto {
       grid-template-rows: 1fr;
       opacity: 1;
+    }
+
+    /* No cartão, a lista fechada não ocupa espaço: anula o espaçamento que o cartão
+       colocaria antes dela, para o botão ficar logo abaixo do aviso */
+    .cartao > .expansivel {
+      transition: grid-template-rows 0.24s ease, opacity 0.22s ease, margin-top 0.24s ease;
+    }
+
+    .cartao > .expansivel:not(.aberto) {
+      margin-top: -16px;
+    }
+
+    .cartao > .legenda-aviso {
+      margin: 0;
     }
 
     .expansivel-conteudo {
@@ -1094,7 +1121,7 @@
         <p class="subtitulo">Consulte a disponibilidade de medicamentos e insumos para diabetes no seu bairro antes de sair de casa: nas <strong>UBS</strong> e nas farmácias credenciadas ao <strong>Programa Farmácia Popular do Brasil</strong>, do Governo Federal.</p>
         <p class="como-avisar">
           <strong>Foi à farmácia ou à UBS e não encontrou o que precisava?</strong>
-          Avise por aqui: no cartão do local, abra "Ver lista" e toque no <span class="termo-botao">botão vermelho</span> ao lado do item. Não precisa de cadastro, e o seu aviso fica visível para outras pessoas por 7 dias.
+          Avise por aqui: no cartão do local, abra a lista de itens e toque no <span class="termo-botao">botão vermelho</span> ao lado do item. Não precisa de cadastro, e o seu aviso fica visível para outras pessoas por 7 dias.
         </p>
       </div>
     </header>
@@ -1246,7 +1273,7 @@
             }
             return `
               <li class="dropdown-opcao" role="option" data-valor="${escaparHtml(o.valor)}" aria-selected="false">
-                <span>${escaparHtml(o.rotulo)}</span>
+                <span>${escaparHtml(o.rotulo)}${o.nota ? ` <span class="dropdown-nota">${escaparHtml(o.nota)}</span>` : ''}</span>
                 ${ICONES.checkDropdown}
               </li>
             `;
@@ -1559,6 +1586,13 @@
         return `<div class="resumo-estoque">${partes.join('')}</div>`;
       }
 
+      // "Ver os 6 medicamentos" ou "Ver os 10 medicamentos e insumos"
+      function rotuloVerLista(itens) {
+        const temInsumo = itens.some(function (m) { return m.categoria === 'insumo'; });
+        if (itens.length === 1) return temInsumo ? 'Ver o insumo' : 'Ver o medicamento';
+        return `Ver os ${itens.length} ${temInsumo ? 'medicamentos e insumos' : 'medicamentos'}`;
+      }
+
       function renderizarResultados() {
         const bairroNome = bairroSelecionado;
         const medIdFiltro = medSelecionado ? Number(medSelecionado) : null;
@@ -1658,8 +1692,8 @@
             `;
 
             botaoVerMedsHtml = `
-              <button type="button" class="btn-toggle-meds" aria-expanded="false" aria-controls="${idListaMeds}" data-qtd="${meds.length}">
-                <span class="btn-toggle-texto">Ver lista (${meds.length})</span>
+              <button type="button" class="btn-toggle-meds" aria-expanded="false" aria-controls="${idListaMeds}" data-rotulo="${escaparHtml(rotuloVerLista(meds))}">
+                <span class="btn-toggle-texto">${escaparHtml(rotuloVerLista(meds))}</span>
                 ${ICONES.seta}
               </button>
             `;
@@ -1722,10 +1756,9 @@
         if (btnMeds) {
           const painel = document.getElementById(btnMeds.getAttribute('aria-controls'));
           const aberto = btnMeds.getAttribute('aria-expanded') === 'true';
-          const qtd = btnMeds.getAttribute('data-qtd');
           btnMeds.setAttribute('aria-expanded', String(!aberto));
           btnMeds.querySelector('.btn-toggle-texto').textContent = aberto
-            ? `Ver lista (${qtd})`
+            ? btnMeds.getAttribute('data-rotulo')
             : 'Ocultar lista';
           painel.classList.toggle('aberto', !aberto);
           painel.setAttribute('aria-hidden', String(aberto));
@@ -1778,7 +1811,11 @@
         });
 
         const opcoesBairro = [{ valor: '', rotulo: 'Selecione um bairro' }].concat(
-          bairrosOrdenados.map(function (b) { return { valor: b.nome, rotulo: b.nome }; })
+          bairrosOrdenados.map(function (b) {
+            // Nota "tem UBS" ao lado do nome, só dentro do menu
+            const temUbs = (b.farmacias || []).some(function (f) { return f.tipo === 'ubs'; });
+            return { valor: b.nome, rotulo: b.nome, nota: temUbs ? 'tem UBS' : '' };
+          })
         );
 
         // Itens separados em dois grupos no menu: medicamentos e insumos
