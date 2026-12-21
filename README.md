@@ -204,8 +204,7 @@ O botão de aviso só funciona no servidor, onde o `relato.py` roda como CGI.
   0 * * * *   /usr/bin/python3 ~/scripts/gerar_json.py >> ~/logs/gerar_json.log 2>&1
   ```
 
-**Lições aprendidas no caminho:**
+**Dicas finais para rodar:**
 - **Os arquivos `.py` precisam ter final de linha LF**, e não CRLF (o padrão do Windows). Com CRLF, o servidor não reconhece a primeira linha do script e o CGI responde com erro 500 (`bad interpreter`). O `.gitattributes` do projeto garante o LF.
 - **Não edite os arquivos `.py` no editor do cPanel**, porque ele volta a colocar o CRLF.
-- **Num script CGI, qualquer `print` fora do lugar quebra a resposta**, inclusive um `print` esquecido num módulo importado.
 - **Para acessar o banco da HostGator do seu computador**, libere o seu IP em "Remote Database Access" no cPanel e use o IP compartilhado do servidor como `host`. Quando o seu IP muda, é preciso liberar o novo.
