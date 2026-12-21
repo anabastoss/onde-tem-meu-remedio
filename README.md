@@ -22,6 +22,8 @@ onde-tem-meu-remedio/
 │   └── relato.py              recebe e grava os avisos de falta
 ├── config/
 │   └── banco.ini.exemplo      modelo do arquivo de conexão (o real não vai para o GitHub)
+├── docs/
+│   └── arquitetura.png        diagrama da arquitetura
 ├── scripts/
 │   ├── conexao.py             abre a conexão com o MySQL
 │   ├── gerar_dados.py         cria a cidade fictícia e 30 dias de histórico
@@ -39,6 +41,11 @@ onde-tem-meu-remedio/
 ```
 
 **O diagrama abaixo mostra a arquitetura do projeto:**
+
+![Diagrama da arquitetura: a pessoa consulta a página, que lê o consulta.json; os avisos vão para o relato.py, que grava no MySQL; o gerar_dados.py e o simular_dia.py preenchem o banco, e o gerar_json.py lê o banco e escreve o consulta.json.](docs/arquitetura.png)
+
+<details>
+<summary>Código do diagrama (Mermaid)</summary>
 
 ```mermaid
 flowchart TB
@@ -65,6 +72,8 @@ flowchart TB
     pessoa -- "consulta" --> pagina
     pessoa -- "avisa que não encontrou" --> relato
 ```
+
+</details>
 
 ## Escolha do tema
 
@@ -156,7 +165,7 @@ Os avisos enviados pela página ficam marcados como `formulario`, e os sorteados
 - **Os avisos não são verificados.** Qualquer pessoa pode enviar um aviso, e não há proteção contra envios repetidos. Num sistema real, seria preciso algum controle para evitar abusos.
 - **Os números são absolutos.** A página mostra quantos avisos chegaram, e não uma taxa ou porcentagem.
 - **O botão de aviso só lembra o que foi enviado enquanto a página está aberta.** Ao recarregar, ele volta ao estado inicial.
-- **O estoque não vem de uma fonte real.** Num sistema de verdade, essa informação viria das próprias farmácias, das UBS ou da Secretaria de Saúde.
+- **O simulador é só a engrenagem da demonstração.** O `gerar_dados.py` e o `simular_dia.py` sorteiam o estoque e os avisos com probabilidades simples, para que a página tenha dados que mudam todo dia e possa ser testada de verdade. Eles não tentam imitar o comportamento real das faltas. Num sistema real, o simulador sairia de cena, e o banco seria alimentado por dados reais: o estoque informado pelas farmácias, pelas UBS ou pela Secretaria de Saúde, e os avisos enviados pelos próprios pacientes. O resto do sistema (o banco, o `gerar_json.py`, a página e o `relato.py`) continuaria igual.
 
 ## Como rodar
 
